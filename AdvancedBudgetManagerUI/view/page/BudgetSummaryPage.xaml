@@ -7,7 +7,13 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       xmlns:lvc="using:LiveChartsCore.SkiaSharpView.WinUI"
       xmlns:tableView="using:WinUI.TableView"
+      xmlns:utils="using:AdvancedBudgetManager.utils.misc"
       mc:Ignorable="d">
+
+    <Page.Resources>
+        <utils:DateTimeFormatConverter x:Key="DateConverter" />
+        <utils:BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+    </Page.Resources>
 
     <Grid Padding="20"
           RowSpacing="20">
@@ -98,7 +104,6 @@
                                 YearVisible="True"
                                 Date="{x:Bind budgetSummaryViewModel.StartDate, Mode=TwoWay}"
                                 Grid.Column="0" />
-                    <!--<TextBlock Text="{x:Bind budgetSummaryViewModel.StartDateError}" Foreground="Red" Grid.Column="0"/>-->
                     <DatePicker x:Name="endDatePicker"
                                 Header="Ending month"
                                 DayVisible="False"
@@ -107,7 +112,6 @@
                                 Date="{x:Bind budgetSummaryViewModel.EndDate, Mode=TwoWay}"
                                 Visibility="{Binding IsChecked, ElementName=monthIntervalCheckBox, Converter={StaticResource BooleanToVisibilityConverter}}"
                                 Grid.Column="1" />
-                    <!--<TextBlock Text="{x:Bind budgetSummaryViewModel.EndDateError}" Foreground="Red" Grid.Column="1"/>-->
                 </Grid>
             </StackPanel>
 
@@ -133,29 +137,42 @@
                 <StackPanel Grid.Column="0"
                             Spacing="20">
                     <!-- LEFT: GridView -->
-                    <!--<GridView Grid.Column="0"/>-->
                     <TextBlock Text="Budget summary categories"
                                FontFamily="Segoe UI"
                                FontSize="18"
                                FontWeight="SemiBold" />
-                    <tableView:TableView x:Name="MyTableView"
-                                         ItemsSource="{x:Bind budgetSummaryViewModel.BudgetSummaryItems}"
-                                         Height="235"
-                                         Grid.Column="0"
-                                         AutoGenerateColumns="False"
-                                         IsReadOnly="True"
-                                         GridLinesVisibility="All"
-                                         HorizontalAlignment="Left"
-                                         VerticalAlignment="Center">
-                        <tableView:TableView.Columns>
-                            <tableView:TableViewTextColumn Header="Category"
-                                                           Binding="{Binding ItemName}" />
-                            <tableView:TableViewTextColumn Header="Total value"
-                                                           Binding="{Binding TotalValue}" />
-                            <tableView:TableViewTextColumn Header="Percentage from total incomes(%)"
-                                                           Binding="{Binding TotalPercentage}" />
-                        </tableView:TableView.Columns>
-                    </tableView:TableView>
+                    <Grid>
+                        <tableView:TableView x:Name="MyTableView"
+                                             ItemsSource="{x:Bind budgetSummaryViewModel.BudgetSummaryItems, Mode=OneWay}"
+                                             Height="195"
+                                             Grid.Column="0"
+                                             AutoGenerateColumns="False"
+                                             IsReadOnly="True"
+                                             GridLinesVisibility="All"
+                                             HorizontalAlignment="Left"
+                                             VerticalAlignment="Center">
+                            <tableView:TableView.Columns>
+                                <tableView:TableViewTextColumn Header="Budget item"
+                                                               Binding="{Binding BudgetItem}" />
+                                <tableView:TableViewTextColumn Header="Total value"
+                                                               Binding="{Binding TotalValue}" />
+                                <tableView:TableViewTextColumn Header="Percentage from total incomes(%)"
+                                                               Binding="{Binding TotalPercentage}" />
+                            </tableView:TableView.Columns>
+                        </tableView:TableView>
+                        <Border Background="#80000000"
+                                Visibility="{x:Bind budgetSummaryViewModel.IsEmptyBudgetSummaryData, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                Width="600"
+                                Height="300">
+                            <TextBlock Text="No data available"
+                                       Foreground="White"
+                                       FontSize="18"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center" />
+                        </Border>
+                    </Grid>
                 </StackPanel>
 
                 <!-- RIGHT: PieChart -->
@@ -166,12 +183,26 @@
                                FontFamily="Segoe UI"
                                FontSize="18"
                                FontWeight="SemiBold" />
-                    <lvc:PieChart x:Name="budgetItemsPercentagePieChart"
-                                  Series="{x:Bind budgetSummaryViewModel.PieSeries, Mode=TwoWay}"
-                                  Width="500"
-                                  Height="350"
-                                  TooltipPosition="Hidden"
-                                  LegendPosition="Right" />
+                    <Grid>
+                        <lvc:PieChart x:Name="budgetItemsPercentagePieChart"
+                                      Series="{x:Bind budgetSummaryViewModel.BudgetSummaryPieSeries, Mode=TwoWay}"
+                                      Width="500"
+                                      Height="350"
+                                      TooltipPosition="Hidden"
+                                      LegendPosition="Right" />
+                        <Border Background="#80000000"
+                                Visibility="{x:Bind budgetSummaryViewModel.IsEmptyBudgetSummaryData, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                Width="500"
+                                Height="350">
+                            <TextBlock Text="No data available"
+                                       Foreground="White"
+                                       FontSize="18"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center" />
+                        </Border>
+                    </Grid>
                 </StackPanel>
             </Grid>
         </StackPanel>
@@ -201,12 +232,26 @@
             <StackPanel Orientation="Horizontal"
                         Spacing="20">
                 <!-- ColumnChart -->
-                <lvc:CartesianChart XAxes="{x:Bind budgetSummaryViewModel.DailyExpenseTotalAxis, Mode=OneWay}"
-                                    Series="{x:Bind budgetSummaryViewModel.DailyExpenseTotalSeries, Mode=OneWay}"
-                                    HorizontalAlignment="Stretch"
-                                    VerticalAlignment="Center"
-                                    Width="1400"
-                                    Height="300" />
+                <Grid>
+                    <lvc:CartesianChart XAxes="{x:Bind budgetSummaryViewModel.DailyExpenseTotalAxis, Mode=OneWay}"
+                                        Series="{x:Bind budgetSummaryViewModel.DailyExpenseTotalSeries, Mode=OneWay}"
+                                        HorizontalAlignment="Stretch"
+                                        VerticalAlignment="Center"
+                                        Width="1400"
+                                        Height="300" />
+                    <Border Background="#80000000"
+                            Visibility="{x:Bind budgetSummaryViewModel.IsEmptyDailyExpenseEvolutionData, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Width="1400"
+                            Height="300">
+                        <TextBlock Text="No data available"
+                                   Foreground="White"
+                                   FontSize="18"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" />
+                    </Border>
+                </Grid>
             </StackPanel>
         </StackPanel>
     </Grid>

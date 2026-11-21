@@ -157,6 +157,7 @@ namespace AdvancedBudgetManagerCore.service.query {
 
                     List<BudgetItemStatistics> budgetSummaryStatistics = new List<BudgetItemStatistics>();
 
+                    int incomeValue = -1;
                     foreach (DataRow statisticsRow in retrievedBudgetSummaryStatistics.Rows) {
                         BudgetItem budgetItem = BudgetItem.Undefined;
                         int totalValue = -1;
@@ -165,6 +166,11 @@ namespace AdvancedBudgetManagerCore.service.query {
                         budgetItem = BudgetItemExtensions.GetTypeByDescription(statisticsRow.ItemArray[0].ToString());
                         int.TryParse(statisticsRow.ItemArray[1].ToString(), out totalValue);
                         double.TryParse(statisticsRow.ItemArray[2].ToString(), out totalPercentage);
+
+                        //The returned output collection will be empty if no incomes are found for the specified time interval.
+                        if (budgetItem == BudgetItem.Income && totalValue == 0) {
+                            break;
+                        }
 
                         BudgetItemStatistics budgetItemStatistics = new BudgetItemStatistics(budgetItem, totalValue, totalPercentage);
 
@@ -202,7 +208,7 @@ namespace AdvancedBudgetManagerCore.service.query {
                     MySqlCommand getDailyExpenseTotalsForDateIntervalCommand = new MySqlCommand(getDailyExpenseTotalsForDateIntervalQuery, conn);
                     getDailyExpenseTotalsForDateIntervalCommand.Parameters.Add("@userId", MySqlDbType.Int32).Value = userId;
                     getDailyExpenseTotalsForDateIntervalCommand.Parameters.Add("@startDate", MySqlDbType.Date).Value = startDate;
-                    getDailyExpenseTotalsForDateIntervalCommand.Parameters.Add("@endDate", MySqlDbType.Date).Value = startDate;
+                    getDailyExpenseTotalsForDateIntervalCommand.Parameters.Add("@endDate", MySqlDbType.Date).Value = endDate;
 
                     conn.Open();
 
@@ -211,13 +217,13 @@ namespace AdvancedBudgetManagerCore.service.query {
 
                     dataAdapter.Fill(retrievedExpensesEvolution);
 
-                    Dictionary<int, int> dailyExpensesStatistics = new Dictionary<int, int>();
+                    Dictionary<int, double> dailyExpensesStatistics = new Dictionary<int, double>();
                     foreach (DataRow expensesEvolutionRow in retrievedExpensesEvolution.Rows) {
                         int day = -1;
-                        int totalExpenses = -1;
+                        double totalExpenses = -1;
 
                         int.TryParse(expensesEvolutionRow.ItemArray[0].ToString(), out day);
-                        int.TryParse(expensesEvolutionRow.ItemArray[1].ToString(), out totalExpenses);
+                        double.TryParse(expensesEvolutionRow.ItemArray[1].ToString(), out totalExpenses);
 
                         dailyExpensesStatistics.Add(day, totalExpenses);
                     }

@@ -65,4 +65,3 @@ namespace AdvancedBudgetManagerCore.utils.enums {
         }
     }
 }
-}

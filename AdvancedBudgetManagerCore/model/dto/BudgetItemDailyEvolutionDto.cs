@@ -14,14 +14,14 @@ namespace AdvancedBudgetManagerCore.model.dto {
         /// <summary>
         /// A <see cref="Dictionary{TKey, TValue}"/> containing the aggreagated daily values for the specified budget item.
         /// </summary>
-        private Dictionary<int, int> dailyStatistics;
+        private Dictionary<int, double> dailyStatistics;
 
         /// <summary>
         /// Initalizes a new instance of the <see cref="BudgetItemDailyEvolutionDto"/> based on the provided arguments.
         /// </summary>
         /// <param name="budgetItem">The budget item.</param>
         /// <param name="dailyStatistics"> A <see cref="Dictionary{TKey, TValue}"/> containing the aggreagated daily values for the specified budget item.</param>
-        public BudgetItemDailyEvolutionDto(BudgetItem budgetItem, Dictionary<int, int> dailyStatistics) {
+        public BudgetItemDailyEvolutionDto(BudgetItem budgetItem, Dictionary<int, double> dailyStatistics) {
             this.budgetItem = budgetItem;
             this.dailyStatistics = dailyStatistics;
         }
@@ -31,7 +31,7 @@ namespace AdvancedBudgetManagerCore.model.dto {
             set { this.budgetItem = value; }
         }
 
-        public Dictionary<int, int> DailyStatistics {
+        public Dictionary<int, double> DailyStatistics {
             get { return this.dailyStatistics; }
             set { this.dailyStatistics = value; }
         }
