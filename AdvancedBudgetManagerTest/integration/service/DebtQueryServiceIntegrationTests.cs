@@ -72,8 +72,8 @@ namespace AdvancedBudgetManagerTest.integration.service {
                 .GetResult();
 
             //Populates the database with data using the specified script file
-            string incomeDataScriptPath = ".\\resources\\scripts\\insert_debts_data.sql";
-            DatabaseSeed.PopulateDb(incomeDataScriptPath, mySqlTestConnection)
+            string debtDataScriptPath = ".\\resources\\scripts\\insert_debts_data.sql";
+            DatabaseSeed.PopulateDb(debtDataScriptPath, mySqlTestConnection)
                 .GetAwaiter()
                 .GetResult();
 

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 
 namespace AdvancedBudgetManagerCore.model.dto {
+#pragma warning disable CS1591
     /// <summary>
     /// Represents the data transfer object used for storing the information related to the daily evolution of a specific budget item..
     /// </summary>

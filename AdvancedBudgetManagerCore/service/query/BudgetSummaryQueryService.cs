@@ -10,6 +10,9 @@ using System.Data;
 using System.Diagnostics.CodeAnalysis;
 
 namespace AdvancedBudgetManagerCore.service.query {
+    /// <summary>
+    /// Service class used for providing the aggregated data related to the user's budget summary.
+    /// </summary>
     public class BudgetSummaryQueryService {
         /// <summary>
         /// The database connection used for retrieving the data.
@@ -110,11 +113,31 @@ namespace AdvancedBudgetManagerCore.service.query {
         /// <summary>
         /// The query used for retrieving the daily expense totals for the specified time interval.
         /// </summary>
-        private string getDailyExpenseTotalsForDateIntervalQuery = @"SELECT DAY(date) AS 'Day', SUM(value) AS 'Total expenses'
-                                                                            FROM expenses
-                                                                            WHERE user_ID = @userId AND date BETWEEN @startDate AND @endDate
-                                                                            GROUP BY DAY(date)
-                                                                            ORDER BY DAY(date)";
+        //private string getDailyExpenseTotalsForDateIntervalQuery = @"SELECT DAY(date) AS 'Day', SUM(value) AS 'Total expenses'
+        //                                                                    FROM expenses
+        //                                                                    WHERE user_ID = @userId AND date BETWEEN @startDate AND @endDate
+        //                                                                    GROUP BY DAY(date)
+        //                                                                    ORDER BY DAY(date)";
+
+        private string getDailyExpenseTotalsForDateIntervalQuery = @"WITH RECURSIVE days_list AS (
+                                                                            SELECT 1 AS currentDay
+
+                                                                            UNION ALL
+
+                                                                            SELECT currentDay + 1
+                                                                            FROM days_list
+                                                                            WHERE currentDay < 31
+                                                                         )
+                                                                     SELECT 
+                                                                         dl.currentDay AS 'Day',
+                                                                         COALESCE(SUM(ex.value), 0) AS 'Total expenses'
+                                                                     FROM days_list dl
+                                                                     LEFT JOIN expenses ex
+                                                                          ON DAY(ex.date) = dl.currentDay
+                                                                          AND ex.user_ID = @userId
+                                                                          AND ex.date BETWEEN @startDate AND @endDate
+                                                                     GROUP BY dl.currentDay
+                                                                     ORDER BY dl.currentDay";
 
         /// <summary>
         /// The user session service used for retrieving the curent user's data.
@@ -157,7 +180,6 @@ namespace AdvancedBudgetManagerCore.service.query {
 
                     List<BudgetItemStatistics> budgetSummaryStatistics = new List<BudgetItemStatistics>();
 
-                    int incomeValue = -1;
                     foreach (DataRow statisticsRow in retrievedBudgetSummaryStatistics.Rows) {
                         BudgetItem budgetItem = BudgetItem.Undefined;
                         int totalValue = -1;
