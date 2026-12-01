@@ -45,10 +45,6 @@
 
     <!--SERVICE TEST DATA-->
     <!--SHARED DATA FOR TIME INTERVALS-->
-    <!--<Parameter name="validStartDate" value="2025-01-01"/>
-    <Parameter name="validEndDate" value="2025-12-31"/>
-    <Parameter name="invalidStartDate" value="2024-12-01"/>
-    <Parameter name="invalidEndDate" value="2024-06-01"/>-->
     <Parameter name="validMonthlyEvolutionYear" value ="2025"/>
     <Parameter name="invalidMonthlyEvolutionYear" value ="2026"/>
     <Parameter name="singleMonthValidStartDate" value="2025-01-01"/>
@@ -190,5 +186,54 @@
     <Parameter name="octoberMonthlyTotalSavings" value="6350"/>
     <Parameter name="novemberMonthlyTotalSavings" value="6170"/>
     <Parameter name="decemberMonthlyTotalSavings" value="6820"/>
+    
+    <!--BUDGET SUMMARY QUERY SERVICE-->
+    <Parameter name="bsSingleMonthIncomesTotalValue" value="12000"/>
+    <Parameter name="bsSingleMonthIncomesTotalPercentage" value="100"/>
+    <Parameter name="bsSingleMonthExpensesTotalValue" value="3600"/>
+    <Parameter name="bsSingleMonthExpensesTotalPercentage" value="30"/>
+    <Parameter name="bsSingleMonthDebtsTotalValue" value="1700"/>
+    <Parameter name="bsSingleMonthDebtsTotalPercentage" value="14.17"/>
+    <Parameter name="bsSingleMonthSavingsTotalValue" value="6700"/>
+    <Parameter name="bsSingleMonthSavingsTotalPercentage" value="55.83"/>
+    <Parameter name="bsMultipleMonthsIncomesTotalValue" value="73400"/>
+    <Parameter name="bsMultipleMonthsIncomesTotalPercentage" value="100"/>
+    <Parameter name="bsMultipleMonthsExpensesTotalValue" value="23990"/>
+    <Parameter name="bsMultipleMonthsExpensesTotalPercentage" value="32.68"/>
+    <Parameter name="bsMultipleMonthsDebtsTotalValue" value="9600"/>
+    <Parameter name="bsMultipleMonthsDebtsTotalPercentage" value="13.08"/>
+    <Parameter name="bsMultipleMonthsSavingsTotalValue" value="39810"/>
+    <Parameter name="bsMultipleMonthsSavingsTotalPercentage" value="54.24"/> 
+    <Parameter name="day1TotalExpenses" value="0"/>
+    <Parameter name="day2TotalExpenses" value="0"/>
+    <Parameter name="day3TotalExpenses" value="800"/>
+    <Parameter name="day4TotalExpenses" value="0"/>
+    <Parameter name="day5TotalExpenses" value="0"/>
+    <Parameter name="day6TotalExpenses" value="350"/>
+    <Parameter name="day7TotalExpenses" value="300"/>
+    <Parameter name="day8TotalExpenses" value="150"/>
+    <Parameter name="day9TotalExpenses" value="0"/>
+    <Parameter name="day10TotalExpenses" value="500"/>
+    <Parameter name="day11TotalExpenses" value="0"/>
+    <Parameter name="day12TotalExpenses" value="450"/>
+    <Parameter name="day13TotalExpenses" value="200"/>
+    <Parameter name="day14TotalExpenses" value="0"/>
+    <Parameter name="day15TotalExpenses" value="400"/>
+    <Parameter name="day16TotalExpenses" value="0"/>
+    <Parameter name="day17TotalExpenses" value="0"/>
+    <Parameter name="day18TotalExpenses" value="200"/>
+    <Parameter name="day19TotalExpenses" value="250"/>
+    <Parameter name="day20TotalExpenses" value="0"/>
+    <Parameter name="day21TotalExpenses" value="0"/>
+    <Parameter name="day22TotalExpenses" value="0"/>
+    <Parameter name="day23TotalExpenses" value="0"/>
+    <Parameter name="day24TotalExpenses" value="0"/>
+    <Parameter name="day25TotalExpenses" value="0"/>
+    <Parameter name="day26TotalExpenses" value="0"/>
+    <Parameter name="day27TotalExpenses" value="0"/>
+    <Parameter name="day28TotalExpenses" value="0"/>
+    <Parameter name="day29TotalExpenses" value="0"/>
+    <Parameter name="day30TotalExpenses" value="0"/>
+    <Parameter name="day31TotalExpenses" value="0"/>
   </TestRunParameters>
 </RunSettings>

@@ -1,7 +1,8 @@
 ﻿using AdvancedBudgetManager.utils;
 using AdvancedBudgetManager.utils.misc;
 using AdvancedBudgetManagerCore.model.dto;
-using AdvancedBudgetManagerCore.service;
+using AdvancedBudgetManagerCore.model.misc;
+using AdvancedBudgetManagerCore.service.query;
 using AdvancedBudgetManagerCore.utils.enums;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -31,10 +32,10 @@ namespace AdvancedBudgetManagerCore.view_model {
         public bool isMonthInterval;
 
         [ObservableProperty]
-        private ObservableCollection<BudgetSummaryItem> budgetSummaryItems;
+        private ObservableCollection<BudgetItemStatistics> budgetSummaryItems;
 
         [ObservableProperty]
-        private ObservableCollection<ISeries> pieSeries;
+        private ObservableCollection<ISeries> budgetSummaryPieSeries;
 
         [ObservableProperty]
         private ObservableCollection<ICartesianAxis> dailyExpenseTotalAxis;
@@ -45,7 +46,13 @@ namespace AdvancedBudgetManagerCore.view_model {
         [ObservableProperty]
         public bool isValidDateSelection;
 
-        private BudgetSummaryService budgetSummaryService;
+        [ObservableProperty]
+        public bool isEmptyBudgetSummaryData;
+
+        [ObservableProperty]
+        public bool isEmptyDailyExpenseEvolutionData;
+
+        private BudgetSummaryQueryService budgetSummaryQueryService;
 
         private DateTimeUtils dateTimeUtils;
 
@@ -54,17 +61,17 @@ namespace AdvancedBudgetManagerCore.view_model {
         private UIComponentInitUtils uiComponentInitUtils;
 
 
-        public BudgetSummaryViewModel([NotNull] BudgetSummaryService budgetSummaryService,
+        public BudgetSummaryViewModel([NotNull] BudgetSummaryQueryService budgetSummaryQueryService,
             [NotNull] DateTimeUtils dateTimeUtils,
             [NotNull] InputDataValidator dataValidator,
             [NotNull] UIComponentInitUtils uiComponentInitUtils) {
-            this.budgetSummaryService = budgetSummaryService;
+            this.budgetSummaryQueryService = budgetSummaryQueryService;
             this.dateTimeUtils = dateTimeUtils;
             this.dataValidator = dataValidator;
             this.uiComponentInitUtils = uiComponentInitUtils;
 
-            this.budgetSummaryItems = new ObservableCollection<BudgetSummaryItem>();
-            this.pieSeries = new ObservableCollection<ISeries>();
+            this.budgetSummaryItems = new ObservableCollection<BudgetItemStatistics>();
+            this.budgetSummaryPieSeries = new ObservableCollection<ISeries>();
 
             List<string> defaultLabels = uiComponentInitUtils.InitColumnChartLabels(TimeUnit.Day);
 
@@ -81,6 +88,9 @@ namespace AdvancedBudgetManagerCore.view_model {
             DateTime lastDateOfMonth = firstDateOfMonth.AddMonths(1).AddDays(-1);
 
             this.isValidDateSelection = false;
+            this.isEmptyBudgetSummaryData = false;
+            this.isEmptyDailyExpenseEvolutionData = false;
+
             this.StartDate = new DateTimeOffset(firstDateOfMonth);
             this.EndDate = new DateTimeOffset(lastDateOfMonth);
             this.DailyExpenseTotalsDate = new DateTimeOffset(firstDateOfMonth);
@@ -95,23 +105,16 @@ namespace AdvancedBudgetManagerCore.view_model {
                 return;
             }
 
-            ObservableCollection<BudgetSummaryItem> retrievedItems = new ObservableCollection<BudgetSummaryItem>();
-            BudgetSummaryItems.Clear();
+            List<BudgetItemStatistics> budgetSummaryStatistics = budgetSummaryQueryService.GetBudgetSummaryByUserIdAndDateInterval(monthRange.StartDate, monthRange.EndDate);
 
-            BudgetSummaryDto budgetSummaryDto = budgetSummaryService.GetBudgetSummaryInfo(monthRange.StartDate, monthRange.EndDate);
-            BudgetSummaryItem incomesItem = new BudgetSummaryItem("Incomes", budgetSummaryDto.TotalIncomes, budgetSummaryDto.TotalIncomesPercentage);
-            BudgetSummaryItem expensesItem = new BudgetSummaryItem("Expenses", budgetSummaryDto.TotalExpenses, budgetSummaryDto.TotalExpensesPercentage);
-            BudgetSummaryItem debtsItem = new BudgetSummaryItem("Debts", budgetSummaryDto.TotalDebts, budgetSummaryDto.TotalDebtsPercentage);
-            BudgetSummaryItem savingsItem = new BudgetSummaryItem("Savings", budgetSummaryDto.TotalSavings, budgetSummaryDto.TotalSavingsPercentage);
-            BudgetSummaryItem leftToSpendItem = new BudgetSummaryItem("Left to spend", budgetSummaryDto.TotalLeftToSpend, budgetSummaryDto.TotalLeftToSpendPercentage);
+            DisplayBudgetSummaryItemList(budgetSummaryStatistics);
+            DisplayBudgetSummaryPieChart(budgetSummaryStatistics);
 
-            BudgetSummaryItems.Add(incomesItem);
-            BudgetSummaryItems.Add(expensesItem);
-            BudgetSummaryItems.Add(debtsItem);
-            BudgetSummaryItems.Add(savingsItem);
-            BudgetSummaryItems.Add(leftToSpendItem);
-
-            UpdateBudgetSummaryPieChart(budgetSummaryDto);
+            if (BudgetSummaryItems.Count == 0 && BudgetSummaryPieSeries.Count == 0) {
+                this.IsEmptyBudgetSummaryData = true;
+            } else {
+                this.IsEmptyBudgetSummaryData = false;
+            }
         }
 
         [RelayCommand]
@@ -120,13 +123,14 @@ namespace AdvancedBudgetManagerCore.view_model {
             DateTime dailyExpenseTotalsEndDate = dailyExpenseTotalsStartDate.AddMonths(1).AddDays(-1);
             int totalDaysForSelectedMonth = DateTime.DaysInMonth(dailyExpenseTotalsStartDate.Year, dailyExpenseTotalsStartDate.Month);
 
-            Dictionary<int, double> dailyExpenseTotals = budgetSummaryService.GetDailyExpenseTotals(dailyExpenseTotalsStartDate, dailyExpenseTotalsEndDate);
+            BudgetItemDailyEvolutionDto dailyExpenseDto = budgetSummaryQueryService.GetDailyExpenseEvolution(dailyExpenseTotalsStartDate, dailyExpenseTotalsEndDate);
+            Dictionary<int, double> dailyStatistics = dailyExpenseDto.DailyStatistics;
 
             List<int> labels = new List<int>();
             List<double> values = new List<double>();
             for (int i = 1; i <= totalDaysForSelectedMonth; i++) {
                 double currentDailyExpenseTotal = -1;
-                dailyExpenseTotals.TryGetValue(i, out currentDailyExpenseTotal);
+                dailyStatistics.TryGetValue(i, out currentDailyExpenseTotal);
 
                 //Check to see if it can be simplified (set currentDailyExpenseTotal to 0)
                 if (currentDailyExpenseTotal != -1) {
@@ -137,6 +141,11 @@ namespace AdvancedBudgetManagerCore.view_model {
                     values.Add(0);
                 }
             }
+
+            this.IsEmptyDailyExpenseEvolutionData = dailyStatistics
+                .ToList()
+                .Select(dailyRecord => dailyRecord.Value > 0)
+                .Count() == 0;
 
             DailyExpenseTotalAxis.Clear();
             DailyExpenseTotalSeries.Clear();
@@ -160,38 +169,58 @@ namespace AdvancedBudgetManagerCore.view_model {
 
         }
 
-        private void UpdateBudgetSummaryPieChart(BudgetSummaryDto budgetSummaryDto) {
-            if (budgetSummaryDto == null) {
+        private void DisplayBudgetSummaryItemList(List<BudgetItemStatistics> budgetSummaryStatistics) {
+            if (budgetSummaryStatistics == null) {
                 return;
             }
 
-            BudgetSummaryItem expensesItem = new BudgetSummaryItem("Expenses", budgetSummaryDto.TotalExpenses, budgetSummaryDto.TotalExpensesPercentage);
-            BudgetSummaryItem debtsItem = new BudgetSummaryItem("Debts", budgetSummaryDto.TotalDebts, budgetSummaryDto.TotalDebtsPercentage);
-            BudgetSummaryItem savingsItem = new BudgetSummaryItem("Savings", budgetSummaryDto.TotalSavings, budgetSummaryDto.TotalSavingsPercentage);
-            BudgetSummaryItem leftToSpendItem = new BudgetSummaryItem("Left to spend", budgetSummaryDto.TotalLeftToSpend, budgetSummaryDto.TotalLeftToSpendPercentage);
+            if (budgetSummaryStatistics.Count > 0) {
+                this.BudgetSummaryItems.Clear();
 
-            List<BudgetSummaryItem> budgetSummaryItems = new List<BudgetSummaryItem>() { expensesItem, debtsItem, savingsItem, leftToSpendItem };
+                foreach (BudgetItemStatistics itemStatistics in budgetSummaryStatistics) {
+                    this.BudgetSummaryItems.Add(itemStatistics);
+                }
+            } else {
+                this.BudgetSummaryItems = new ObservableCollection<BudgetItemStatistics> { };
+            }
+        }
+
+        private void DisplayBudgetSummaryPieChart(List<BudgetItemStatistics> budgetSummaryStatistics) {
+            if (budgetSummaryStatistics == null) {
+                return;
+            }
+
             ObservableCollection<ISeries> pieSeriesCollection = new ObservableCollection<ISeries>();
 
-            foreach (BudgetSummaryItem item in budgetSummaryItems) {
-                double[] budgetSummaryItemValue = new double[] { Convert.ToDouble(item.TotalValue) };
+            foreach (BudgetItemStatistics itemStatistics in budgetSummaryStatistics) {
+                //The incomes should not be displayed inside the pie chart
+                if (itemStatistics.BudgetItem == BudgetItem.Income) {
+                    continue;
+                }
+
+                double[] budgetSummaryItemValue = new double[] { Convert.ToDouble(itemStatistics.TotalValue) };
 
                 //The elements whose value is equal to 0 will not be shown because they are irrelevant
                 if (budgetSummaryItemValue[0] > 0) {
                     pieSeriesCollection.Add(new PieSeries<double> {
                         Values = budgetSummaryItemValue,
-                        Name = item.ItemName,
+                        Name = itemStatistics.BudgetItem.ToString(),
                         DataLabelsPaint = new SolidColorPaint(SKColors.Black),
                         DataLabelsPosition = LiveChartsCore.Measure.PolarLabelsPosition.Middle,
                         DataLabelsFormatter = point => {
                             double itemValue = point.Coordinate.PrimaryValue;
-                            return $"{itemValue} ({item.TotalPercentage}%)";
+                            return $"{itemValue} ({itemStatistics.TotalPercentage}%)";
                         }
                     });
                 }
             }
 
-            this.PieSeries = pieSeriesCollection;
+            if (pieSeriesCollection.Count > 0) {
+                this.BudgetSummaryPieSeries.Clear();
+                this.BudgetSummaryPieSeries = pieSeriesCollection;
+            } else {
+                this.BudgetSummaryPieSeries = new ObservableCollection<ISeries> { };
+            }
         }
 
         partial void OnStartDateChanged(DateTimeOffset value) {

@@ -87,10 +87,10 @@ namespace AdvancedBudgetManagerTest.integration.service {
             DateTime.TryParse(testContext.Properties["singleMonthInvalidEndDate"]?.ToString() ?? String.Empty, out singleMonthInvalidEndDate);
             DateTime.TryParse(testContext.Properties["monthIntervalInvalidStartDate"]?.ToString() ?? String.Empty, out monthIntervalInvalidStartDate);
             DateTime.TryParse(testContext.Properties["monthIntervalInvalidEndDate"]?.ToString() ?? String.Empty, out monthIntervalInvalidEndDate);
-            singleMonthIncomesTotalValue = Convert.ToInt32(testContext.Properties["singleMonthIncomesTotalValue"]?.ToString());
-            singleMonthSavingsTotalValue = Convert.ToInt32(testContext.Properties["singleMonthSavingsTotalValue"]?.ToString());
-            multipleMonthsIncomesTotalValue = Convert.ToInt32(testContext.Properties["multipleMonthsIncomesTotalValue"]?.ToString());
-            multipleMonthsSavingsTotalValue = Convert.ToInt32(testContext.Properties["multipleMonthsSavingsTotalValue"]?.ToString());
+            singleMonthIncomesTotalValue = Convert.ToInt32(testContext.Properties["singleMonthIncomesTotalValue"]?.ToString() ?? String.Empty);
+            singleMonthSavingsTotalValue = Convert.ToInt32(testContext.Properties["singleMonthSavingsTotalValue"]?.ToString() ?? String.Empty);
+            multipleMonthsIncomesTotalValue = Convert.ToInt32(testContext.Properties["multipleMonthsIncomesTotalValue"]?.ToString() ?? String.Empty);
+            multipleMonthsSavingsTotalValue = Convert.ToInt32(testContext.Properties["multipleMonthsSavingsTotalValue"]?.ToString() ?? String.Empty);
             validMonthlySavingEvolutionYear = Convert.ToInt32(testContext.Properties["validMonthlyIncomeEvolutionYear"]?.ToString() ?? String.Empty);
             invalidMonthlySavingEvolutionYear = Convert.ToInt32(testContext.Properties["invalidMonthlyIncomeEvolutionYear"]?.ToString() ?? String.Empty);
             januaryMonthlyTotalSavings = Convert.ToInt32(testContext.Properties

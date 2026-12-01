@@ -109,7 +109,6 @@ namespace AdvancedBudgetManager.view_model {
 
             if (ExpenseList.Count == 0 && ExpenseCategoriesPieSeries.Count == 0) {
                 this.IsEmptyGeneralExpenseData = true;
-                //this.NoGeneralExpenseDataFound?.Invoke(this, new CustomEventArgs("No income data was found for the specified time interval."));
             } else {
                 this.IsEmptyGeneralExpenseData = false;
             }

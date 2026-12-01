@@ -138,13 +138,32 @@ namespace AdvancedBudgetManager {
 
                  );
 
-                container.RegisterType<BudgetSummaryViewModel>()
-                    .SingleInstance()
-                    .WithParameter(
-                            (pi, ctx) => pi.ParameterType == typeof(BudgetSummaryService),
-                            (pi, ctx) => ctx.ResolveKeyed<BudgetSummaryService>("BudgetSummaryService")
+                //container.RegisterType<BudgetSummaryViewModel>()
+                //    .SingleInstance()
+                //    .WithParameter(
+                //            (pi, ctx) => pi.ParameterType == typeof(BudgetSummaryQueryService),
+                //            (pi, ctx) => ctx.ResolveKeyed<BudgetSummaryQueryService>()
 
-                 );
+                // );
+
+                container.RegisterType<BudgetSummaryViewModel>()
+                 .SingleInstance()
+                 .WithParameter(
+                     (pi, ctx) => pi.ParameterType == typeof(BudgetSummaryQueryService),
+                     (pi, ctx) => ctx.Resolve<BudgetSummaryQueryService>()
+                     )
+                 .WithParameter(
+                     (pi, ctx) => pi.ParameterType == typeof(DateTimeUtils),
+                     (pi, ctx) => ctx.Resolve<DateTimeUtils>()
+                     )
+                 .WithParameter(
+                     (pi, ctx) => pi.ParameterType == typeof(InputDataValidator),
+                     (pi, ctx) => ctx.Resolve<InputDataValidator>()
+                     )
+                 .WithParameter(
+                     (pi, ctx) => pi.ParameterType == typeof(UIComponentInitUtils),
+                     (pi, ctx) => ctx.Resolve<UIComponentInitUtils>()
+                  );
 
                 container.RegisterType<IncomesViewModel>()
                     .SingleInstance()
@@ -263,36 +282,6 @@ namespace AdvancedBudgetManager {
                 container.RegisterType<DateTimeUtils>();
                 container.RegisterType<InputDataValidator>();
                 container.RegisterType<UIComponentInitUtils>();
-                container.RegisterType<IncomeQueryService>()
-                        .WithParameter(
-                            (pi, ctx) => pi.ParameterType == typeof(IDatabaseConnection),
-                            (pi, ctx) => ctx.ResolveKeyed<IDatabaseConnection>("MySqlDbConnection"))
-                        .WithParameter(
-                            (pi, ctx) => pi.ParameterType == typeof(IUserSessionService),
-                            (pi, ctx) => ctx.ResolveKeyed<IUserSessionService>("UserSessionService"));
-                container.RegisterType<ExpenseQueryService>()
-                        .WithParameter(
-                            (pi, ctx) => pi.ParameterType == typeof(IDatabaseConnection),
-                            (pi, ctx) => ctx.ResolveKeyed<IDatabaseConnection>("MySqlDbConnection"))
-                        .WithParameter(
-                            (pi, ctx) => pi.ParameterType == typeof(IUserSessionService),
-                            (pi, ctx) => ctx.ResolveKeyed<IUserSessionService>("UserSessionService"));
-                container.RegisterType<DebtQueryService>()
-                        .WithParameter(
-                            (pi, ctx) => pi.ParameterType == typeof(IDatabaseConnection),
-                            (pi, ctx) => ctx.ResolveKeyed<IDatabaseConnection>("MySqlDbConnection"))
-                        .WithParameter(
-                            (pi, ctx) => pi.ParameterType == typeof(IUserSessionService),
-                            (pi, ctx) => ctx.ResolveKeyed<IUserSessionService>("UserSessionService"));
-                container.RegisterType<SavingQueryService>()
-                        .WithParameter(
-                            (pi, ctx) => pi.ParameterType == typeof(IDatabaseConnection),
-                            (pi, ctx) => ctx.ResolveKeyed<IDatabaseConnection>("MySqlDbConnection"))
-                        .WithParameter(
-                            (pi, ctx) => pi.ParameterType == typeof(IUserSessionService),
-                            (pi, ctx) => ctx.ResolveKeyed<IUserSessionService>("UserSessionService"));
-
-
 
                 //Services
                 container.RegisterType<UserSessionService>()
@@ -329,26 +318,66 @@ namespace AdvancedBudgetManager {
                 container.RegisterType<ErrorService>()
                         .As<IErrorService>();
 
-                container.RegisterType<BudgetSummaryService>()
+                container.RegisterType<BudgetSummaryQueryService>()
                         .WithParameter(
-                            (pi, ctx) => pi.ParameterType == typeof(IIncomeRepository),
-                            (pi, ctx) => ctx.ResolveKeyed<IIncomeRepository>("IncomeRepo"))
-                         .WithParameter(
-                            (pi, ctx) => pi.ParameterType == typeof(IExpenseRepository),
-                            (pi, ctx) => ctx.ResolveKeyed<IExpenseRepository>("ExpenseRepo"))
-                         .WithParameter(
-                            (pi, ctx) => pi.ParameterType == typeof(IDebtRepository),
-                            (pi, ctx) => ctx.ResolveKeyed<IDebtRepository>("DebtRepo"))
-                         .WithParameter(
-                            (pi, ctx) => pi.ParameterType == typeof(ISavingRepository),
-                            (pi, ctx) => ctx.ResolveKeyed<ISavingRepository>("SavingRepo"))
-                         .WithParameter(
-                            (pi, ctx) => pi.ParameterType == typeof(IUserRepository),
-                            (pi, ctx) => ctx.ResolveKeyed<IUserRepository>("UserRepo"))
-                         .WithParameter(
+                             (pi, ctx) => pi.ParameterType == typeof(IDatabaseConnection),
+                             (pi, ctx) => ctx.ResolveKeyed<IDatabaseConnection>("MySqlDbConnection"))
+                        .WithParameter(
+                             (pi, ctx) => pi.ParameterType == typeof(IUserSessionService),
+                             (pi, ctx) => ctx.ResolveKeyed<IUserSessionService>("UserSessionService"));
+
+                container.RegisterType<IncomeQueryService>()
+                        .WithParameter(
+                            (pi, ctx) => pi.ParameterType == typeof(IDatabaseConnection),
+                            (pi, ctx) => ctx.ResolveKeyed<IDatabaseConnection>("MySqlDbConnection"))
+                        .WithParameter(
                             (pi, ctx) => pi.ParameterType == typeof(IUserSessionService),
-                            (pi, ctx) => ctx.ResolveKeyed<IUserSessionService>("UserSessionService"))
-                         .Keyed<BudgetSummaryService>("BudgetSummaryService");
+                            (pi, ctx) => ctx.ResolveKeyed<IUserSessionService>("UserSessionService"));
+
+                container.RegisterType<ExpenseQueryService>()
+                        .WithParameter(
+                            (pi, ctx) => pi.ParameterType == typeof(IDatabaseConnection),
+                            (pi, ctx) => ctx.ResolveKeyed<IDatabaseConnection>("MySqlDbConnection"))
+                        .WithParameter(
+                            (pi, ctx) => pi.ParameterType == typeof(IUserSessionService),
+                            (pi, ctx) => ctx.ResolveKeyed<IUserSessionService>("UserSessionService"));
+
+                container.RegisterType<DebtQueryService>()
+                        .WithParameter(
+                            (pi, ctx) => pi.ParameterType == typeof(IDatabaseConnection),
+                            (pi, ctx) => ctx.ResolveKeyed<IDatabaseConnection>("MySqlDbConnection"))
+                        .WithParameter(
+                            (pi, ctx) => pi.ParameterType == typeof(IUserSessionService),
+                            (pi, ctx) => ctx.ResolveKeyed<IUserSessionService>("UserSessionService"));
+
+                container.RegisterType<SavingQueryService>()
+                        .WithParameter(
+                            (pi, ctx) => pi.ParameterType == typeof(IDatabaseConnection),
+                            (pi, ctx) => ctx.ResolveKeyed<IDatabaseConnection>("MySqlDbConnection"))
+                        .WithParameter(
+                            (pi, ctx) => pi.ParameterType == typeof(IUserSessionService),
+                            (pi, ctx) => ctx.ResolveKeyed<IUserSessionService>("UserSessionService"));
+
+                //container.RegisterType<BudgetSummaryService>()
+                //        .WithParameter(
+                //            (pi, ctx) => pi.ParameterType == typeof(IIncomeRepository),
+                //            (pi, ctx) => ctx.ResolveKeyed<IIncomeRepository>("IncomeRepo"))
+                //         .WithParameter(
+                //            (pi, ctx) => pi.ParameterType == typeof(IExpenseRepository),
+                //            (pi, ctx) => ctx.ResolveKeyed<IExpenseRepository>("ExpenseRepo"))
+                //         .WithParameter(
+                //            (pi, ctx) => pi.ParameterType == typeof(IDebtRepository),
+                //            (pi, ctx) => ctx.ResolveKeyed<IDebtRepository>("DebtRepo"))
+                //         .WithParameter(
+                //            (pi, ctx) => pi.ParameterType == typeof(ISavingRepository),
+                //            (pi, ctx) => ctx.ResolveKeyed<ISavingRepository>("SavingRepo"))
+                //         .WithParameter(
+                //            (pi, ctx) => pi.ParameterType == typeof(IUserRepository),
+                //            (pi, ctx) => ctx.ResolveKeyed<IUserRepository>("UserRepo"))
+                //         .WithParameter(
+                //            (pi, ctx) => pi.ParameterType == typeof(IUserSessionService),
+                //            (pi, ctx) => ctx.ResolveKeyed<IUserSessionService>("UserSessionService"))
+                //         .Keyed<BudgetSummaryService>("BudgetSummaryService");
 
                 //Repositories      
                 container.RegisterType<UserRepository>()
