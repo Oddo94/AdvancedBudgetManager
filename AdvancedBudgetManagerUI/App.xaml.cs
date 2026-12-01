@@ -1,24 +1,8 @@
-﻿using AdvancedBudgetManager.utils;
-using AdvancedBudgetManager.utils.enums;
-using AdvancedBudgetManager.utils.misc;
-using AdvancedBudgetManager.view.dialog;
-using AdvancedBudgetManager.view.page;
-using AdvancedBudgetManager.view.window;
-using AdvancedBudgetManager.view_model;
-using AdvancedBudgetManagerCore.model.message;
-using AdvancedBudgetManagerCore.repository;
-using AdvancedBudgetManagerCore.service;
-using AdvancedBudgetManagerCore.service.query;
-using AdvancedBudgetManagerCore.utils.database;
-using AdvancedBudgetManagerCore.utils.enums;
-using AdvancedBudgetManagerCore.utils.security;
-using AdvancedBudgetManagerCore.view_model;
-using AdvancedBudgetManagerUI.view.window;
+﻿using AdvancedBudgetManager.view.window;
 using Autofac;
 using Autofac.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
 using System;
 using System.Threading.Tasks;
 using AutofacContainer = Autofac.IContainer;
@@ -54,375 +38,380 @@ namespace AdvancedBudgetManager {
             IHostBuilder builder = Host.CreateDefaultBuilder();
             builder.UseServiceProviderFactory(new AutofacServiceProviderFactory());
 
-            builder.ConfigureContainer<ContainerBuilder>(container => {
-                //Windows
-                container.RegisterType<LoginWindow>();
+            //TODO
+            //Call the DI configuration method from here
 
-                container.RegisterType<UserDashboard>();
+            return null;
 
-                container.RegisterType<ConfirmEmailWindow>()
-                         .WithParameter(
-                            (pi, ctx) => pi.ParameterType == typeof(EmailConfirmationViewModel),
-                            (pi, ctx) => ctx.ResolveKeyed<EmailConfirmationViewModel>("PasswordResetEmailConfirmationVM"))
-                         .OnActivated(e => {
-                             Window window = (Window)e.Instance;
-                             IWindowProvider windowProvider = e.Context.Resolve<IWindowProvider>();
+            //builder.ConfigureContainer<ContainerBuilder>(container => {
+            //Windows
+            //container.RegisterType<LoginWindow>();
 
-                             windowProvider.Register(window);
-                         })
-                         .Keyed<Window>(WindowKey.ConfirmEmailWindow);
+            //container.RegisterType<UserDashboard>();
 
-                container.RegisterType<ResetPasswordWindow>()
-                         .Keyed<Window>(WindowKey.ResetPasswordWindow);
+            //container.RegisterType<ConfirmEmailWindow>()
+            //         .WithParameter(
+            //            (pi, ctx) => pi.ParameterType == typeof(EmailConfirmationViewModel),
+            //            (pi, ctx) => ctx.ResolveKeyed<EmailConfirmationViewModel>("PasswordResetEmailConfirmationVM"))
+            //         .OnActivated(e => {
+            //             Window window = (Window)e.Instance;
+            //             IWindowProvider windowProvider = e.Context.Resolve<IWindowProvider>();
 
-                container.RegisterType<RegisterUserWindow>()
-                         .WithParameter(
-                               (pi, ctx) => pi.ParameterType == typeof(EmailConfirmationViewModel),
-                               (pi, ctx) => ctx.ResolveKeyed<EmailConfirmationViewModel>("UserRegistrationEmailConfirmationVM"))
-                         .Keyed<Window>(WindowKey.RegisterUserWindow);
+            //             windowProvider.Register(window);
+            //         })
+            //         .Keyed<Window>(WindowKey.ConfirmEmailWindow);
 
-                //InputDialogs
-                container.RegisterType<ConfirmationCodeInputDialog>();
+            //container.RegisterType<ResetPasswordWindow>()
+            //         .Keyed<Window>(WindowKey.ResetPasswordWindow);
 
-                //Pages
-                container.RegisterType<BudgetSummaryPage>()
-                         .Keyed<Page>(PageKey.BudgetSummaryPage);
-                container.RegisterType<IncomesPage>()
-                         .Keyed<Page>(PageKey.IncomesPage);
-                container.RegisterType<ExpensesPage>()
-                         .Keyed<Page>(PageKey.ExpensesPage);
-                container.RegisterType<DebtsPage>()
-                         .Keyed<Page>(PageKey.DebtsPage);
-                container.RegisterType<SavingsPage>()
-                         .Keyed<Page>(PageKey.SavingsPage);
+            //container.RegisterType<RegisterUserWindow>()
+            //         .WithParameter(
+            //               (pi, ctx) => pi.ParameterType == typeof(EmailConfirmationViewModel),
+            //               (pi, ctx) => ctx.ResolveKeyed<EmailConfirmationViewModel>("UserRegistrationEmailConfirmationVM"))
+            //         .Keyed<Window>(WindowKey.RegisterUserWindow);
 
-                //NavigationServices
-                container.RegisterType<WindowNavigationService>()
-                    .As<IWindowNavigationService>()
-                    .SingleInstance();
+            //InputDialogs
+            //container.RegisterType<ConfirmationCodeInputDialog>();
 
-                container.RegisterType<PageNavigationService>()
-                    .As<IPageNavigationService>()
-                    .SingleInstance();
+            //Pages
+            //container.RegisterType<BudgetSummaryPage>()
+            //         .Keyed<Page>(PageKey.BudgetSummaryPage);
+            //container.RegisterType<IncomesPage>()
+            //         .Keyed<Page>(PageKey.IncomesPage);
+            //container.RegisterType<ExpensesPage>()
+            //         .Keyed<Page>(PageKey.ExpensesPage);
+            //container.RegisterType<DebtsPage>()
+            //         .Keyed<Page>(PageKey.DebtsPage);
+            //container.RegisterType<SavingsPage>()
+            //         .Keyed<Page>(PageKey.SavingsPage);
 
-                //ViewModels
-                container.RegisterType<LoginViewModel>()
-                         .WithParameter(
-                               (pi, ctx) => pi.ParameterType == typeof(LoginUserService),
-                               (pi, ctx) => ctx.ResolveKeyed<LoginUserService>("LoginUserService")
-                );
+            //NavigationServices
+            //container.RegisterType<WindowNavigationService>()
+            //    .As<IWindowNavigationService>()
+            //    .SingleInstance();
 
-                /*Since the constructor of SharedPropertiesViewModelWrapper needs two EmailConfirmationViewModel the way in which they
-                they are injected will be determined by their parameter name*/
-                container.RegisterType<SharedPropertiesViewModelWrapper>()
-                        .WithParameter(
-                               (pi, ctx) => pi.Name == "userRegistrationEmailConfirmationVM",
-                               (pi, ctx) => ctx.ResolveKeyed<EmailConfirmationViewModel>("UserRegistrationEmailConfirmationVM"))
-                        .WithParameter(
-                              (pi, ctx) => pi.Name == "passwordResetEmailConfirmationVM",
-                              (pi, ctx) => ctx.ResolveKeyed<EmailConfirmationViewModel>("PasswordResetEmailConfirmationVM")
-                 );
+            //container.RegisterType<PageNavigationService>()
+            //    .As<IPageNavigationService>()
+            //    .SingleInstance();
 
-                container.RegisterType<RegisterUserViewModel>()
-                         .SingleInstance()
-                         .WithParameter(
-                                (pi, ctx) => pi.ParameterType == typeof(RegisterUserService),
-                                (pi, ctx) => ctx.ResolveKeyed<RegisterUserService>("RegisterUserService")
-                 );
+            //ViewModels
+            //container.RegisterType<LoginViewModel>()
+            //         .WithParameter(
+            //               (pi, ctx) => pi.ParameterType == typeof(LoginUserService),
+            //               (pi, ctx) => ctx.ResolveKeyed<LoginUserService>("LoginUserService")
+            //);
 
-                container.RegisterType<ResetPasswordViewModel>()
-                     .SingleInstance()
-                     .WithParameter(
-                           (pi, ctx) => pi.ParameterType == typeof(ResetPasswordService),
-                           (pi, ctx) => ctx.ResolveKeyed<ResetPasswordService>("ResetPasswordService")
+            /*Since the constructor of SharedPropertiesViewModelWrapper needs two EmailConfirmationViewModel the way in which they
+            they are injected will be determined by their parameter name*/
+            //container.RegisterType<SharedPropertiesViewModelWrapper>()
+            //        .WithParameter(
+            //               (pi, ctx) => pi.Name == "userRegistrationEmailConfirmationVM",
+            //               (pi, ctx) => ctx.ResolveKeyed<EmailConfirmationViewModel>("UserRegistrationEmailConfirmationVM"))
+            //        .WithParameter(
+            //              (pi, ctx) => pi.Name == "passwordResetEmailConfirmationVM",
+            //              (pi, ctx) => ctx.ResolveKeyed<EmailConfirmationViewModel>("PasswordResetEmailConfirmationVM")
+            // );
 
-                 );
+            //container.RegisterType<RegisterUserViewModel>()
+            //         .SingleInstance()
+            //         .WithParameter(
+            //                (pi, ctx) => pi.ParameterType == typeof(RegisterUserService),
+            //                (pi, ctx) => ctx.ResolveKeyed<RegisterUserService>("RegisterUserService")
+            // );
 
-                //container.RegisterType<BudgetSummaryViewModel>()
-                //    .SingleInstance()
-                //    .WithParameter(
-                //            (pi, ctx) => pi.ParameterType == typeof(BudgetSummaryQueryService),
-                //            (pi, ctx) => ctx.ResolveKeyed<BudgetSummaryQueryService>()
+            //container.RegisterType<ResetPasswordViewModel>()
+            //     .SingleInstance()
+            //     .WithParameter(
+            //           (pi, ctx) => pi.ParameterType == typeof(ResetPasswordService),
+            //           (pi, ctx) => ctx.ResolveKeyed<ResetPasswordService>("ResetPasswordService")
 
-                // );
+            // );
 
-                container.RegisterType<BudgetSummaryViewModel>()
-                 .SingleInstance()
-                 .WithParameter(
-                     (pi, ctx) => pi.ParameterType == typeof(BudgetSummaryQueryService),
-                     (pi, ctx) => ctx.Resolve<BudgetSummaryQueryService>()
-                     )
-                 .WithParameter(
-                     (pi, ctx) => pi.ParameterType == typeof(DateTimeUtils),
-                     (pi, ctx) => ctx.Resolve<DateTimeUtils>()
-                     )
-                 .WithParameter(
-                     (pi, ctx) => pi.ParameterType == typeof(InputDataValidator),
-                     (pi, ctx) => ctx.Resolve<InputDataValidator>()
-                     )
-                 .WithParameter(
-                     (pi, ctx) => pi.ParameterType == typeof(UIComponentInitUtils),
-                     (pi, ctx) => ctx.Resolve<UIComponentInitUtils>()
-                  );
+            //container.RegisterType<BudgetSummaryViewModel>()
+            //    .SingleInstance()
+            //    .WithParameter(
+            //            (pi, ctx) => pi.ParameterType == typeof(BudgetSummaryQueryService),
+            //            (pi, ctx) => ctx.ResolveKeyed<BudgetSummaryQueryService>()
 
-                container.RegisterType<IncomesViewModel>()
-                    .SingleInstance()
-                    .WithParameter(
-                        (pi, ctx) => pi.ParameterType == typeof(IncomeQueryService),
-                        (pi, ctx) => ctx.Resolve<IncomeQueryService>()
-                        )
-                    .WithParameter(
-                        (pi, ctx) => pi.ParameterType == typeof(DateTimeUtils),
-                        (pi, ctx) => ctx.Resolve<DateTimeUtils>()
-                        )
-                    .WithParameter(
-                        (pi, ctx) => pi.ParameterType == typeof(InputDataValidator),
-                        (pi, ctx) => ctx.Resolve<InputDataValidator>()
-                        )
-                    .WithParameter(
-                        (pi, ctx) => pi.ParameterType == typeof(UIComponentInitUtils),
-                        (pi, ctx) => ctx.Resolve<UIComponentInitUtils>()
-                     );
+            // );
 
-                container.RegisterType<ExpensesViewModel>()
-                     .SingleInstance()
-                     .WithParameter(
-                         (pi, ctx) => pi.ParameterType == typeof(ExpenseQueryService),
-                         (pi, ctx) => ctx.Resolve<ExpenseQueryService>()
-                         )
-                     .WithParameter(
-                         (pi, ctx) => pi.ParameterType == typeof(DateTimeUtils),
-                         (pi, ctx) => ctx.Resolve<DateTimeUtils>()
-                         )
-                     .WithParameter(
-                         (pi, ctx) => pi.ParameterType == typeof(InputDataValidator),
-                         (pi, ctx) => ctx.Resolve<InputDataValidator>()
-                         )
-                     .WithParameter(
-                         (pi, ctx) => pi.ParameterType == typeof(UIComponentInitUtils),
-                         (pi, ctx) => ctx.Resolve<UIComponentInitUtils>()
-                     );
+            //container.RegisterType<BudgetSummaryViewModel>()
+            // .SingleInstance()
+            // .WithParameter(
+            //     (pi, ctx) => pi.ParameterType == typeof(BudgetSummaryQueryService),
+            //     (pi, ctx) => ctx.Resolve<BudgetSummaryQueryService>()
+            //     )
+            // .WithParameter(
+            //     (pi, ctx) => pi.ParameterType == typeof(DateTimeUtils),
+            //     (pi, ctx) => ctx.Resolve<DateTimeUtils>()
+            //     )
+            // .WithParameter(
+            //     (pi, ctx) => pi.ParameterType == typeof(InputDataValidator),
+            //     (pi, ctx) => ctx.Resolve<InputDataValidator>()
+            //     )
+            // .WithParameter(
+            //     (pi, ctx) => pi.ParameterType == typeof(UIComponentInitUtils),
+            //     (pi, ctx) => ctx.Resolve<UIComponentInitUtils>()
+            //  );
 
+            //container.RegisterType<IncomesViewModel>()
+            //    .SingleInstance()
+            //    .WithParameter(
+            //        (pi, ctx) => pi.ParameterType == typeof(IncomeQueryService),
+            //        (pi, ctx) => ctx.Resolve<IncomeQueryService>()
+            //        )
+            //    .WithParameter(
+            //        (pi, ctx) => pi.ParameterType == typeof(DateTimeUtils),
+            //        (pi, ctx) => ctx.Resolve<DateTimeUtils>()
+            //        )
+            //    .WithParameter(
+            //        (pi, ctx) => pi.ParameterType == typeof(InputDataValidator),
+            //        (pi, ctx) => ctx.Resolve<InputDataValidator>()
+            //        )
+            //    .WithParameter(
+            //        (pi, ctx) => pi.ParameterType == typeof(UIComponentInitUtils),
+            //        (pi, ctx) => ctx.Resolve<UIComponentInitUtils>()
+            //     );
 
-                container.RegisterType<DebtsViewModel>()
-                     .SingleInstance()
-                     .WithParameter(
-                         (pi, ctx) => pi.ParameterType == typeof(DebtQueryService),
-                         (pi, ctx) => ctx.Resolve<DebtQueryService>()
-                         )
-                     .WithParameter(
-                         (pi, ctx) => pi.ParameterType == typeof(DateTimeUtils),
-                         (pi, ctx) => ctx.Resolve<DateTimeUtils>()
-                         )
-                     .WithParameter(
-                         (pi, ctx) => pi.ParameterType == typeof(InputDataValidator),
-                         (pi, ctx) => ctx.Resolve<InputDataValidator>()
-                         )
-                     .WithParameter(
-                         (pi, ctx) => pi.ParameterType == typeof(UIComponentInitUtils),
-                         (pi, ctx) => ctx.Resolve<UIComponentInitUtils>()
-                     );
-
-                container.RegisterType<SavingsViewModel>()
-                     .SingleInstance()
-                     .WithParameter(
-                         (pi, ctx) => pi.ParameterType == typeof(SavingQueryService),
-                         (pi, ctx) => ctx.Resolve<SavingQueryService>()
-                         )
-                     .WithParameter(
-                         (pi, ctx) => pi.ParameterType == typeof(DateTimeUtils),
-                         (pi, ctx) => ctx.Resolve<DateTimeUtils>()
-                         )
-                     .WithParameter(
-                         (pi, ctx) => pi.ParameterType == typeof(InputDataValidator),
-                         (pi, ctx) => ctx.Resolve<InputDataValidator>()
-                         )
-                     .WithParameter(
-                         (pi, ctx) => pi.ParameterType == typeof(UIComponentInitUtils),
-                         (pi, ctx) => ctx.Resolve<UIComponentInitUtils>()
-                     );
+            //container.RegisterType<ExpensesViewModel>()
+            //     .SingleInstance()
+            //     .WithParameter(
+            //         (pi, ctx) => pi.ParameterType == typeof(ExpenseQueryService),
+            //         (pi, ctx) => ctx.Resolve<ExpenseQueryService>()
+            //         )
+            //     .WithParameter(
+            //         (pi, ctx) => pi.ParameterType == typeof(DateTimeUtils),
+            //         (pi, ctx) => ctx.Resolve<DateTimeUtils>()
+            //         )
+            //     .WithParameter(
+            //         (pi, ctx) => pi.ParameterType == typeof(InputDataValidator),
+            //         (pi, ctx) => ctx.Resolve<InputDataValidator>()
+            //         )
+            //     .WithParameter(
+            //         (pi, ctx) => pi.ParameterType == typeof(UIComponentInitUtils),
+            //         (pi, ctx) => ctx.Resolve<UIComponentInitUtils>()
+            //     );
 
 
-                //Registers object with default constructor
-                container.RegisterType<EmailConfirmationViewModel>()
-                         .WithParameter(
-                                (pi, ctx) => pi.ParameterType == typeof(IConfirmationNotifier),
-                                (pi, ctx) => ctx.ResolveKeyed<IConfirmationNotifier>("UserRegistrationNotifier"))
-                         .WithParameter(
-                                (pi, ctx) => pi.ParameterType == typeof(EmailService),
-                                (pi, ctx) => ctx.ResolveKeyed<EmailService>("EmailService"))
-                         .Keyed<EmailConfirmationViewModel>("UserRegistrationEmailConfirmationVM");
+            //container.RegisterType<DebtsViewModel>()
+            //     .SingleInstance()
+            //     .WithParameter(
+            //         (pi, ctx) => pi.ParameterType == typeof(DebtQueryService),
+            //         (pi, ctx) => ctx.Resolve<DebtQueryService>()
+            //         )
+            //     .WithParameter(
+            //         (pi, ctx) => pi.ParameterType == typeof(DateTimeUtils),
+            //         (pi, ctx) => ctx.Resolve<DateTimeUtils>()
+            //         )
+            //     .WithParameter(
+            //         (pi, ctx) => pi.ParameterType == typeof(InputDataValidator),
+            //         (pi, ctx) => ctx.Resolve<InputDataValidator>()
+            //         )
+            //     .WithParameter(
+            //         (pi, ctx) => pi.ParameterType == typeof(UIComponentInitUtils),
+            //         (pi, ctx) => ctx.Resolve<UIComponentInitUtils>()
+            //     );
 
-                container.RegisterType<EmailConfirmationViewModel>()
-                         .WithParameter(
-                                (pi, ctx) => pi.ParameterType == typeof(IConfirmationNotifier),
-                                (pi, ctx) => ctx.ResolveKeyed<IConfirmationNotifier>("PasswordResetNotifier"))
-                         .WithParameter(
-                                (pi, ctx) => pi.ParameterType == typeof(EmailService),
-                                (pi, ctx) => ctx.ResolveKeyed<EmailService>("EmailService"))
-                         .Keyed<EmailConfirmationViewModel>("PasswordResetEmailConfirmationVM");
+            //container.RegisterType<SavingsViewModel>()
+            //     .SingleInstance()
+            //     .WithParameter(
+            //         (pi, ctx) => pi.ParameterType == typeof(SavingQueryService),
+            //         (pi, ctx) => ctx.Resolve<SavingQueryService>()
+            //         )
+            //     .WithParameter(
+            //         (pi, ctx) => pi.ParameterType == typeof(DateTimeUtils),
+            //         (pi, ctx) => ctx.Resolve<DateTimeUtils>()
+            //         )
+            //     .WithParameter(
+            //         (pi, ctx) => pi.ParameterType == typeof(InputDataValidator),
+            //         (pi, ctx) => ctx.Resolve<InputDataValidator>()
+            //         )
+            //     .WithParameter(
+            //         (pi, ctx) => pi.ParameterType == typeof(UIComponentInitUtils),
+            //         (pi, ctx) => ctx.Resolve<UIComponentInitUtils>()
+            //     );
 
-                //Single instances
-                //1.Notifiers
-                container.RegisterType<UserRegistrationEmailConfirmationNotifier>()
-                       .SingleInstance()
-                       .Keyed<IConfirmationNotifier>("UserRegistrationNotifier");
 
-                container.RegisterType<PasswordResetEmailConfirmationNotifier>()
-                       .SingleInstance()
-                       .Keyed<IConfirmationNotifier>("PasswordResetNotifier");
+            //Registers object with default constructor
+            //container.RegisterType<EmailConfirmationViewModel>()
+            //         .WithParameter(
+            //                (pi, ctx) => pi.ParameterType == typeof(IConfirmationNotifier),
+            //                (pi, ctx) => ctx.ResolveKeyed<IConfirmationNotifier>("UserRegistrationNotifier"))
+            //         .WithParameter(
+            //                (pi, ctx) => pi.ParameterType == typeof(EmailService),
+            //                (pi, ctx) => ctx.ResolveKeyed<EmailService>("EmailService"))
+            //         .Keyed<EmailConfirmationViewModel>("UserRegistrationEmailConfirmationVM");
 
-                //2.Providers
-                container.RegisterType<WindowProvider>()
-                         .As<IWindowProvider>()
-                         .SingleInstance();
+            //container.RegisterType<EmailConfirmationViewModel>()
+            //         .WithParameter(
+            //                (pi, ctx) => pi.ParameterType == typeof(IConfirmationNotifier),
+            //                (pi, ctx) => ctx.ResolveKeyed<IConfirmationNotifier>("PasswordResetNotifier"))
+            //         .WithParameter(
+            //                (pi, ctx) => pi.ParameterType == typeof(EmailService),
+            //                (pi, ctx) => ctx.ResolveKeyed<EmailService>("EmailService"))
+            //         .Keyed<EmailConfirmationViewModel>("PasswordResetEmailConfirmationVM");
 
-                //3.Others
-                container.RegisterType<PasswordSecurityManager>();
-                container.RegisterType<DateTimeUtils>();
-                container.RegisterType<InputDataValidator>();
-                container.RegisterType<UIComponentInitUtils>();
+            //Single instances
+            //1.Notifiers
+            //container.RegisterType<UserRegistrationEmailConfirmationNotifier>()
+            //       .SingleInstance()
+            //       .Keyed<IConfirmationNotifier>("UserRegistrationNotifier");
 
-                //Services
-                container.RegisterType<UserSessionService>()
-                 .AsSelf()
-                 .SingleInstance()
-                 .Keyed<IUserSessionService>("UserSessionService");
+            //container.RegisterType<PasswordResetEmailConfirmationNotifier>()
+            //       .SingleInstance()
+            //       .Keyed<IConfirmationNotifier>("PasswordResetNotifier");
 
-                container.RegisterType<LoginUserService>()
-                        .WithParameter(
-                               (pi, ctx) => pi.ParameterType == typeof(IUserRepository),
-                               (pi, ctx) => ctx.ResolveKeyed<IUserRepository>("UserRepo"))
-                        .WithParameter(
-                               (pi, ctx) => pi.ParameterType == typeof(IUserSessionService),
-                               (pi, ctx) => ctx.ResolveKeyed<IUserSessionService>("UserSessionService"))
-                        .Keyed<LoginUserService>("LoginUserService");
+            //2.Providers
+            //container.RegisterType<WindowProvider>()
+            //         .As<IWindowProvider>()
+            //         .SingleInstance();
 
-                container.RegisterType<RegisterUserService>()
-                         .WithParameter(
-                                 (pi, ctx) => pi.ParameterType == typeof(IUserRepository),
-                                 (pi, ctx) => ctx.ResolveKeyed<IUserRepository>("UserRepo"))
-                         .Keyed<RegisterUserService>("RegisterUserService");
+            //3.Others
+            //container.RegisterType<PasswordSecurityManager>();
+            //container.RegisterType<DateTimeUtils>();
+            //container.RegisterType<InputDataValidator>();
+            //container.RegisterType<UIComponentInitUtils>();
 
-                container.RegisterType<ResetPasswordService>()
-                        .WithParameter(
-                                (pi, ctx) => pi.ParameterType == typeof(IUserRepository),
-                                (pi, ctx) => ctx.ResolveKeyed<IUserRepository>("UserRepo"))
-                        .Keyed<ResetPasswordService>("ResetPasswordService");
+            //Services
+            //container.RegisterType<UserSessionService>()
+            // .AsSelf()
+            // .SingleInstance()
+            // .Keyed<IUserSessionService>("UserSessionService");
 
-                container.RegisterType<EmailService>()
-                         .AsSelf()
-                         .SingleInstance()
-                         .Keyed<EmailService>("EmailService");
+            //container.RegisterType<LoginUserService>()
+            //        .WithParameter(
+            //               (pi, ctx) => pi.ParameterType == typeof(IUserRepository),
+            //               (pi, ctx) => ctx.ResolveKeyed<IUserRepository>("UserRepo"))
+            //        .WithParameter(
+            //               (pi, ctx) => pi.ParameterType == typeof(IUserSessionService),
+            //               (pi, ctx) => ctx.ResolveKeyed<IUserSessionService>("UserSessionService"))
+            //        .Keyed<LoginUserService>("LoginUserService");
 
-                container.RegisterType<ErrorService>()
-                        .As<IErrorService>();
+            //container.RegisterType<RegisterUserService>()
+            //         .WithParameter(
+            //                 (pi, ctx) => pi.ParameterType == typeof(IUserRepository),
+            //                 (pi, ctx) => ctx.ResolveKeyed<IUserRepository>("UserRepo"))
+            //         .Keyed<RegisterUserService>("RegisterUserService");
 
-                container.RegisterType<BudgetSummaryQueryService>()
-                        .WithParameter(
-                             (pi, ctx) => pi.ParameterType == typeof(IDatabaseConnection),
-                             (pi, ctx) => ctx.ResolveKeyed<IDatabaseConnection>("MySqlDbConnection"))
-                        .WithParameter(
-                             (pi, ctx) => pi.ParameterType == typeof(IUserSessionService),
-                             (pi, ctx) => ctx.ResolveKeyed<IUserSessionService>("UserSessionService"));
+            //container.RegisterType<ResetPasswordService>()
+            //        .WithParameter(
+            //                (pi, ctx) => pi.ParameterType == typeof(IUserRepository),
+            //                (pi, ctx) => ctx.ResolveKeyed<IUserRepository>("UserRepo"))
+            //        .Keyed<ResetPasswordService>("ResetPasswordService");
 
-                container.RegisterType<IncomeQueryService>()
-                        .WithParameter(
-                            (pi, ctx) => pi.ParameterType == typeof(IDatabaseConnection),
-                            (pi, ctx) => ctx.ResolveKeyed<IDatabaseConnection>("MySqlDbConnection"))
-                        .WithParameter(
-                            (pi, ctx) => pi.ParameterType == typeof(IUserSessionService),
-                            (pi, ctx) => ctx.ResolveKeyed<IUserSessionService>("UserSessionService"));
+            //container.RegisterType<EmailService>()
+            //         .AsSelf()
+            //         .SingleInstance()
+            //         .Keyed<EmailService>("EmailService");
 
-                container.RegisterType<ExpenseQueryService>()
-                        .WithParameter(
-                            (pi, ctx) => pi.ParameterType == typeof(IDatabaseConnection),
-                            (pi, ctx) => ctx.ResolveKeyed<IDatabaseConnection>("MySqlDbConnection"))
-                        .WithParameter(
-                            (pi, ctx) => pi.ParameterType == typeof(IUserSessionService),
-                            (pi, ctx) => ctx.ResolveKeyed<IUserSessionService>("UserSessionService"));
+            //container.RegisterType<ErrorService>()
+            //        .As<IErrorService>();
 
-                container.RegisterType<DebtQueryService>()
-                        .WithParameter(
-                            (pi, ctx) => pi.ParameterType == typeof(IDatabaseConnection),
-                            (pi, ctx) => ctx.ResolveKeyed<IDatabaseConnection>("MySqlDbConnection"))
-                        .WithParameter(
-                            (pi, ctx) => pi.ParameterType == typeof(IUserSessionService),
-                            (pi, ctx) => ctx.ResolveKeyed<IUserSessionService>("UserSessionService"));
+            //container.RegisterType<BudgetSummaryQueryService>()
+            //        .WithParameter(
+            //             (pi, ctx) => pi.ParameterType == typeof(IDatabaseConnection),
+            //             (pi, ctx) => ctx.ResolveKeyed<IDatabaseConnection>("MySqlDbConnection"))
+            //        .WithParameter(
+            //             (pi, ctx) => pi.ParameterType == typeof(IUserSessionService),
+            //             (pi, ctx) => ctx.ResolveKeyed<IUserSessionService>("UserSessionService"));
 
-                container.RegisterType<SavingQueryService>()
-                        .WithParameter(
-                            (pi, ctx) => pi.ParameterType == typeof(IDatabaseConnection),
-                            (pi, ctx) => ctx.ResolveKeyed<IDatabaseConnection>("MySqlDbConnection"))
-                        .WithParameter(
-                            (pi, ctx) => pi.ParameterType == typeof(IUserSessionService),
-                            (pi, ctx) => ctx.ResolveKeyed<IUserSessionService>("UserSessionService"));
+            //container.RegisterType<IncomeQueryService>()
+            //        .WithParameter(
+            //            (pi, ctx) => pi.ParameterType == typeof(IDatabaseConnection),
+            //            (pi, ctx) => ctx.ResolveKeyed<IDatabaseConnection>("MySqlDbConnection"))
+            //        .WithParameter(
+            //            (pi, ctx) => pi.ParameterType == typeof(IUserSessionService),
+            //            (pi, ctx) => ctx.ResolveKeyed<IUserSessionService>("UserSessionService"));
 
-                //container.RegisterType<BudgetSummaryService>()
-                //        .WithParameter(
-                //            (pi, ctx) => pi.ParameterType == typeof(IIncomeRepository),
-                //            (pi, ctx) => ctx.ResolveKeyed<IIncomeRepository>("IncomeRepo"))
-                //         .WithParameter(
-                //            (pi, ctx) => pi.ParameterType == typeof(IExpenseRepository),
-                //            (pi, ctx) => ctx.ResolveKeyed<IExpenseRepository>("ExpenseRepo"))
-                //         .WithParameter(
-                //            (pi, ctx) => pi.ParameterType == typeof(IDebtRepository),
-                //            (pi, ctx) => ctx.ResolveKeyed<IDebtRepository>("DebtRepo"))
-                //         .WithParameter(
-                //            (pi, ctx) => pi.ParameterType == typeof(ISavingRepository),
-                //            (pi, ctx) => ctx.ResolveKeyed<ISavingRepository>("SavingRepo"))
-                //         .WithParameter(
-                //            (pi, ctx) => pi.ParameterType == typeof(IUserRepository),
-                //            (pi, ctx) => ctx.ResolveKeyed<IUserRepository>("UserRepo"))
-                //         .WithParameter(
-                //            (pi, ctx) => pi.ParameterType == typeof(IUserSessionService),
-                //            (pi, ctx) => ctx.ResolveKeyed<IUserSessionService>("UserSessionService"))
-                //         .Keyed<BudgetSummaryService>("BudgetSummaryService");
+            //container.RegisterType<ExpenseQueryService>()
+            //        .WithParameter(
+            //            (pi, ctx) => pi.ParameterType == typeof(IDatabaseConnection),
+            //            (pi, ctx) => ctx.ResolveKeyed<IDatabaseConnection>("MySqlDbConnection"))
+            //        .WithParameter(
+            //            (pi, ctx) => pi.ParameterType == typeof(IUserSessionService),
+            //            (pi, ctx) => ctx.ResolveKeyed<IUserSessionService>("UserSessionService"));
 
-                //Repositories      
-                container.RegisterType<UserRepository>()
-                         .WithParameter(
-                               (pi, ctx) => pi.ParameterType == typeof(IDatabaseConnection),
-                               (pi, ctx) => ctx.ResolveKeyed<IDatabaseConnection>("MySqlDbConnection"))
-                         .Keyed<IUserRepository>("UserRepo");
+            //container.RegisterType<DebtQueryService>()
+            //        .WithParameter(
+            //            (pi, ctx) => pi.ParameterType == typeof(IDatabaseConnection),
+            //            (pi, ctx) => ctx.ResolveKeyed<IDatabaseConnection>("MySqlDbConnection"))
+            //        .WithParameter(
+            //            (pi, ctx) => pi.ParameterType == typeof(IUserSessionService),
+            //            (pi, ctx) => ctx.ResolveKeyed<IUserSessionService>("UserSessionService"));
 
-                container.RegisterType<IncomeRepository>()
-                .WithParameter(
-                    (pi, ctx) => pi.ParameterType == typeof(IDatabaseConnection),
-                    (pi, ctx) => ctx.ResolveKeyed<IDatabaseConnection>("MySqlDbConnection"))
-                .Keyed<IIncomeRepository>("IncomeRepo");
+            //container.RegisterType<SavingQueryService>()
+            //        .WithParameter(
+            //            (pi, ctx) => pi.ParameterType == typeof(IDatabaseConnection),
+            //            (pi, ctx) => ctx.ResolveKeyed<IDatabaseConnection>("MySqlDbConnection"))
+            //        .WithParameter(
+            //            (pi, ctx) => pi.ParameterType == typeof(IUserSessionService),
+            //            (pi, ctx) => ctx.ResolveKeyed<IUserSessionService>("UserSessionService"));
 
-                container.RegisterType<ExpenseRepository>()
-                .WithParameter(
-                    (pi, ctx) => pi.ParameterType == typeof(IDatabaseConnection),
-                    (pi, ctx) => ctx.ResolveKeyed<IDatabaseConnection>("MySqlDbConnection"))
-                 .Keyed<IExpenseRepository>("ExpenseRepo");
+            //container.RegisterType<BudgetSummaryService>()
+            //        .WithParameter(
+            //            (pi, ctx) => pi.ParameterType == typeof(IIncomeRepository),
+            //            (pi, ctx) => ctx.ResolveKeyed<IIncomeRepository>("IncomeRepo"))
+            //         .WithParameter(
+            //            (pi, ctx) => pi.ParameterType == typeof(IExpenseRepository),
+            //            (pi, ctx) => ctx.ResolveKeyed<IExpenseRepository>("ExpenseRepo"))
+            //         .WithParameter(
+            //            (pi, ctx) => pi.ParameterType == typeof(IDebtRepository),
+            //            (pi, ctx) => ctx.ResolveKeyed<IDebtRepository>("DebtRepo"))
+            //         .WithParameter(
+            //            (pi, ctx) => pi.ParameterType == typeof(ISavingRepository),
+            //            (pi, ctx) => ctx.ResolveKeyed<ISavingRepository>("SavingRepo"))
+            //         .WithParameter(
+            //            (pi, ctx) => pi.ParameterType == typeof(IUserRepository),
+            //            (pi, ctx) => ctx.ResolveKeyed<IUserRepository>("UserRepo"))
+            //         .WithParameter(
+            //            (pi, ctx) => pi.ParameterType == typeof(IUserSessionService),
+            //            (pi, ctx) => ctx.ResolveKeyed<IUserSessionService>("UserSessionService"))
+            //         .Keyed<BudgetSummaryService>("BudgetSummaryService");
 
-                container.RegisterType<DebtRepository>()
-                .WithParameter(
-                    (pi, ctx) => pi.ParameterType == typeof(IDatabaseConnection),
-                    (pi, ctx) => ctx.ResolveKeyed<IDatabaseConnection>("MySqlDbConnection"))
-                 .Keyed<IDebtRepository>("DebtRepo");
+            //Repositories      
+            //container.RegisterType<UserRepository>()
+            //         .WithParameter(
+            //               (pi, ctx) => pi.ParameterType == typeof(IDatabaseConnection),
+            //               (pi, ctx) => ctx.ResolveKeyed<IDatabaseConnection>("MySqlDbConnection"))
+            //         .Keyed<IUserRepository>("UserRepo");
 
-                container.RegisterType<SavingRepository>()
-                .WithParameter(
-                    (pi, ctx) => pi.ParameterType == typeof(IDatabaseConnection),
-                    (pi, ctx) => ctx.ResolveKeyed<IDatabaseConnection>("MySqlDbConnection"))
-                .Keyed<ISavingRepository>("SavingRepo");
+            //container.RegisterType<IncomeRepository>()
+            //.WithParameter(
+            //    (pi, ctx) => pi.ParameterType == typeof(IDatabaseConnection),
+            //    (pi, ctx) => ctx.ResolveKeyed<IDatabaseConnection>("MySqlDbConnection"))
+            //.Keyed<IIncomeRepository>("IncomeRepo");
 
-                container.RegisterType<CreditorRepository>()
-                .WithParameter(
-                    (pi, ctx) => pi.ParameterType == typeof(IDatabaseConnection),
-                    (pi, ctx) => ctx.ResolveKeyed<IDatabaseConnection>("MySqlDbConnection"))
-                .Keyed<ICreditorRepository>("CreditorRepo");
+            //container.RegisterType<ExpenseRepository>()
+            //.WithParameter(
+            //    (pi, ctx) => pi.ParameterType == typeof(IDatabaseConnection),
+            //    (pi, ctx) => ctx.ResolveKeyed<IDatabaseConnection>("MySqlDbConnection"))
+            // .Keyed<IExpenseRepository>("ExpenseRepo");
 
-                //Database
-                container.RegisterType<MySqlDatabaseConnection>()
-                         .Keyed<IDatabaseConnection>("MySqlDbConnection");
-            }
-            );
+            //container.RegisterType<DebtRepository>()
+            //.WithParameter(
+            //    (pi, ctx) => pi.ParameterType == typeof(IDatabaseConnection),
+            //    (pi, ctx) => ctx.ResolveKeyed<IDatabaseConnection>("MySqlDbConnection"))
+            // .Keyed<IDebtRepository>("DebtRepo");
 
-            return builder.Build();
+            //container.RegisterType<SavingRepository>()
+            //.WithParameter(
+            //    (pi, ctx) => pi.ParameterType == typeof(IDatabaseConnection),
+            //    (pi, ctx) => ctx.ResolveKeyed<IDatabaseConnection>("MySqlDbConnection"))
+            //.Keyed<ISavingRepository>("SavingRepo");
+
+            //container.RegisterType<CreditorRepository>()
+            //.WithParameter(
+            //    (pi, ctx) => pi.ParameterType == typeof(IDatabaseConnection),
+            //    (pi, ctx) => ctx.ResolveKeyed<IDatabaseConnection>("MySqlDbConnection"))
+            //.Keyed<ICreditorRepository>("CreditorRepo");
+
+            //Database
+            //container.RegisterType<MySqlDatabaseConnection>()
+            //         .Keyed<IDatabaseConnection>("MySqlDbConnection");
+            //}
+            //);
+
+            //return builder.Build();
         }
 
         /// <summary>
