@@ -6,30 +6,12 @@ using AdvancedBudgetManagerCore.utils.database;
 using Autofac;
 
 namespace AdvancedBudgetManager.utils.config.dependency_injection {
+    /// <summary>
+    /// Class that registers the dependency injection components related to the service layer.
+    /// </summary>
     public class ServiceModule : Module {
         protected override void Load(ContainerBuilder builder) {
-            //NavigationServices
-            builder.RegisterType<WindowNavigationService>()
-                .As<IWindowNavigationService>()
-                .SingleInstance();
-
-            builder.RegisterType<PageNavigationService>()
-                .As<IPageNavigationService>()
-                .SingleInstance();
-
-            builder.RegisterType<UserSessionService>()
-                   .AsSelf()
-                   .SingleInstance()
-                   .Keyed<IUserSessionService>("UserSessionService");
-
-            builder.RegisterType<EmailService>()
-                   .AsSelf()
-                   .SingleInstance()
-                   .Keyed<EmailService>("EmailService");
-
-            builder.RegisterType<ErrorService>()
-                   .As<IErrorService>();
-
+            //Main services
             builder.RegisterType<LoginUserService>()
                    .WithParameter(
                         (pi, ctx) => pi.ParameterType == typeof(IUserRepository),
@@ -56,6 +38,29 @@ namespace AdvancedBudgetManager.utils.config.dependency_injection {
             RegisterQueryService<ExpenseQueryService>(builder);
             RegisterQueryService<DebtQueryService>(builder);
             RegisterQueryService<SavingQueryService>(builder);
+
+            //NavigationServices
+            builder.RegisterType<WindowNavigationService>()
+                   .As<IWindowNavigationService>()
+                   .SingleInstance();
+
+            builder.RegisterType<PageNavigationService>()
+                   .As<IPageNavigationService>()
+                   .SingleInstance();
+
+            //Miscellaneous services
+            builder.RegisterType<UserSessionService>()
+                   .AsSelf()
+                   .SingleInstance()
+                   .Keyed<IUserSessionService>("UserSessionService");
+
+            builder.RegisterType<EmailService>()
+                   .AsSelf()
+                   .SingleInstance()
+                   .Keyed<EmailService>("EmailService");
+
+            builder.RegisterType<ErrorService>()
+                   .As<IErrorService>();
         }
 
         private static void RegisterQueryService<TImplementation>(ContainerBuilder builder)

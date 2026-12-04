@@ -3,6 +3,9 @@ using AdvancedBudgetManagerCore.utils.database;
 using Autofac;
 
 namespace AdvancedBudgetManager.utils.config.dependency_injection {
+    /// <summary>
+    /// Class that registers the dependency injection components related to the repository layer.
+    /// </summary>
     public class RepositoryModule : Module {
         protected override void Load(ContainerBuilder builder) {
             RegisterRepository<UserRepository, IUserRepository>(builder, "UserRepo");

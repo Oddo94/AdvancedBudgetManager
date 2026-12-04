@@ -3,6 +3,9 @@ using Autofac.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
 namespace AdvancedBudgetManager.utils.config.dependency_injection {
+    /// <summary>
+    /// Main configuration class used for setting up the dependency injection of the required components. 
+    /// </summary>
     public static class DependencyInjectionConfig {
         public static IHost Configure() {
             ContainerBuilder containerBuilder = new ContainerBuilder();

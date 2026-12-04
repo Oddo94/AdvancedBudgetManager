@@ -4,6 +4,9 @@ using Autofac;
 using Microsoft.UI.Xaml.Controls;
 
 namespace AdvancedBudgetManager.utils.config.dependency_injection {
+    /// <summary>
+    /// Class that registers the dependency injection components related to the UI pages.
+    /// </summary>
     public class PageModule : Module {
         protected override void Load(ContainerBuilder builder) {
             RegisterPage<BudgetSummaryPage>(builder, PageKey.BudgetSummaryPage);
