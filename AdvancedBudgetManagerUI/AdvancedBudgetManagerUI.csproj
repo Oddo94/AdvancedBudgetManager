@@ -15,6 +15,12 @@
     <WarningsAsErrors>1570;1571</WarningsAsErrors><!--Setting for throwing compile time errors for malformed XML documentation-->
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="model\**" />
+    <EmbeddedResource Remove="model\**" />
+    <None Remove="model\**" />
+    <Page Remove="model\**" />
+  </ItemGroup>
+  <ItemGroup>
     <None Remove="view\dialog\ConfirmationCodeInputDialog.xaml" />
     <None Remove="view\page\BudgetSummaryPage.xaml" />
     <None Remove="view\page\DebtsPage.xaml" />
@@ -62,9 +68,6 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\AdvancedBudgetManagerCore\AdvancedBudgetManagerCore.csproj" />
-  </ItemGroup>
-  <ItemGroup>
-    <Folder Include="model\" />
   </ItemGroup>
   <ItemGroup>
     <Content Update="Assets\Icons\acccount_balance.png">
@@ -170,4 +173,7 @@
     <PublishTrimmed Condition="'$(Configuration)' != 'Debug'">True</PublishTrimmed>
     <PlatformTarget>AnyCPU</PlatformTarget>
   </PropertyGroup>
+  <ItemGroup>
+    <PRIResource Remove="model\**" />
+  </ItemGroup>
 </Project>
