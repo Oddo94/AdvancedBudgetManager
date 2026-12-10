@@ -14,6 +14,8 @@ namespace AdvancedBudgetManager.utils.config.dependency_injection {
             RegisterPage<ExpensesPage>(builder, PageKey.ExpensesPage);
             RegisterPage<DebtsPage>(builder, PageKey.DebtsPage);
             RegisterPage<SavingsPage>(builder, PageKey.SavingsPage);
+            RegisterPage<RegularDataInsertionMainPage>(builder, PageKey.RegularInsertionPage);
+            RegisterPage<IncomesRegularInsertionPage>(builder, PageKey.IncomesRegularInsertionPage);
         }
 
         private static void RegisterPage<TPageImplementation>(ContainerBuilder builder, PageKey key)

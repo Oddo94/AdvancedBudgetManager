@@ -37,7 +37,7 @@ namespace AdvancedBudgetManagerUI.view.window {
 
         private void NavigationView_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args) {
             if (args.SelectedItem is NavigationViewItem selectedItem && navigationService != null) {
-                String? pageName = selectedItem.Tag.ToString();
+                String pageName = selectedItem.Tag?.ToString() ?? String.Empty;
 
                 switch (pageName) {
                     case "budgetSummaryPage":
@@ -58,6 +58,10 @@ namespace AdvancedBudgetManagerUI.view.window {
 
                     case "savingsPage":
                         navigationService.Show(PageKey.SavingsPage);
+                        break;
+
+                    case "regularInsertion":
+                        navigationService.Show(PageKey.RegularInsertionPage);
                         break;
 
                     default:

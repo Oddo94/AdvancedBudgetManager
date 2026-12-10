@@ -15,6 +15,15 @@ namespace AdvancedBudgetManager.utils.enums {
         Debts,
 
         [Description("Savings")]
-        Savings
+        Savings,
+
+        [Description("Data insertion")]
+        DataInsertion,
+
+        [Description("RegularDataInsertion")]
+        RegularDataInsertion,
+
+        [Description("BulkDataInsertion")]
+        BulkDataInsertion
     }
 }

@@ -27,6 +27,7 @@
     <None Remove="view\page\EmailInputPage.xaml" />
     <None Remove="view\page\ExpensesPage.xaml" />
     <None Remove="view\page\IncomesPage.xaml" />
+    <None Remove="view\page\IncomesRegularInsertionPage.xaml" />
     <None Remove="view\page\SavingsPage.xaml" />
     <None Remove="view\window\LoginWindow.xaml" />
     <None Remove="view\window\RegisterUserWindow.xaml" />
@@ -79,6 +80,9 @@
     <Content Update="Assets\Icons\budgetsummary.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Update="Assets\Icons\bulkdatainsertion.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Update="Assets\Icons\debts.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
@@ -89,6 +93,12 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Update="Assets\Icons\incomes2.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Update="Assets\Icons\datainsertion.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Update="Assets\Icons\regulardatainsertion.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Update="Assets\Icons\savings.png">
@@ -175,5 +185,15 @@
   </PropertyGroup>
   <ItemGroup>
     <PRIResource Remove="model\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="view\page\IncomesRegularInsertionPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="view\page\RegularDataInsertionMainPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
 </Project>

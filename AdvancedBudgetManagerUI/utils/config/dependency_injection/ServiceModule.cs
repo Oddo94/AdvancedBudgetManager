@@ -46,7 +46,7 @@ namespace AdvancedBudgetManager.utils.config.dependency_injection {
 
             builder.RegisterType<PageNavigationService>()
                    .As<IPageNavigationService>()
-                   .SingleInstance();
+                   .InstancePerDependency();
 
             //Miscellaneous services
             builder.RegisterType<UserSessionService>()

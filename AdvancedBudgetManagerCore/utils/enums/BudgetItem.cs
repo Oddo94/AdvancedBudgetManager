@@ -36,7 +36,7 @@ namespace AdvancedBudgetManagerCore.utils.enums {
         Undefined,
     }
 
-    static class BudgetItemExtensions {
+    public static class BudgetItemExtensions {
         public static BudgetItem GetTypeByDescription(string enumDescription) {
             BudgetItem budgetItem;
             switch (enumDescription) {

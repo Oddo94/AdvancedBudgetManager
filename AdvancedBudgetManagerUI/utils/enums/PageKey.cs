@@ -16,5 +16,11 @@ namespace AdvancedBudgetManager.utils.enums {
 
         [Description("SavingsPage")]
         SavingsPage,
+
+        [Description("RegularInsertionPage")]
+        RegularInsertionPage,
+
+        [Description("IncomesRegularInsertionPage")]
+        IncomesRegularInsertionPage
     }
 }
