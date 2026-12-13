@@ -9,11 +9,6 @@
 
     <Grid>
         <Grid>
-            <!--<Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>-->
-            
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
@@ -21,12 +16,12 @@
                 
             <StackPanel Spacing="24"
                         Margin="20, 50, 100, 0">
-                <DatePicker Header="Date"
-                            FontSize="14"
-                    x:Name="IncomeDatePicker"
-                            DayVisible="True"
-                            MonthVisible="True"
-                            YearVisible="True" />
+                <CalendarDatePicker Header="Date"
+                                    PlaceholderText="Select a date"
+                                    x:Name="IncomeDatePicker"
+                                    FontSize="14"
+                            DateFormat="{}{day.integer}/{month.integer}/{year.full}"
+                                    Width="250"/>
                 <TextBox Header="Name"
                          PlaceholderText="Income 1"
                          x:Name="IncomeNameTextBox"
@@ -34,39 +29,37 @@
                          HorizontalAlignment="Left"
                          VerticalAlignment="Center"
                          FontSize="14"
-                         Width="250" />
+                         Width="250"/>
                 <TextBox Header="Value"
                          PlaceholderText="100"
                          x:Name="IncomeValueTextBox"
                          HorizontalAlignment="Left"
                          VerticalAlignment="Center"
                          FontSize="14"
-                         Width="250" />
+                         Width="250"/>
                 <ComboBox Header="Income type"
                           FontSize="14"
-                          PlaceholderText="Income type list"
-                          Width="250">
-                    <ComboBoxItem Content="Salary"/>
-                    <ComboBoxItem Content="Meal tickets refund" />
-                    <ComboBoxItem Content="Goods sale" />
-                    <ComboBoxItem Content="Others" />
-                </ComboBox>
+                          PlaceholderText="Select income type"
+                          Width="250"
+                          ItemsSource="{x:Bind incomesRegularInsertionViewModel.incomeTypesList, Mode=OneWay}"
+                          />
+                   
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
 
                     <Button Content="Insert income"
                             Grid.Column="0"
                             Background="DodgerBlue"
                             Foreground="White"
-                            HorizontalAlignment="Left" />
+                            HorizontalAlignment="Left"/>
                     <Button Content="Reset data"
                             Grid.Column="0"
                             Background="Red"
                             Foreground="White"
-                            HorizontalAlignment="Center" />
+                            HorizontalAlignment="Center"/>
                 </Grid>
             </StackPanel>
         </Grid>

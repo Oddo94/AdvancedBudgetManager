@@ -63,6 +63,7 @@ namespace AdvancedBudgetManager.utils.config.dependency_injection {
             RegisterViewModel<ExpensesViewModel, ExpenseQueryService>(builder);
             RegisterViewModel<DebtsViewModel, DebtQueryService>(builder);
             RegisterViewModel<SavingsViewModel, SavingQueryService>(builder);
+            RegisterDataInsertionViewModel<IncomesRegularInsertionViewModel, IncomeTypeQueryService>(builder);
         }
 
         private static void RegisterViewModel<TViewModelImplementation, TQueryServiceImplementation>(ContainerBuilder builder)
@@ -82,6 +83,16 @@ namespace AdvancedBudgetManager.utils.config.dependency_injection {
                    .WithParameter(
                         (pi, ctx) => pi.ParameterType == typeof(UIComponentInitUtils),
                         (pi, ctx) => ctx.Resolve<UIComponentInitUtils>());
+        }
+
+        private static void RegisterDataInsertionViewModel<TViewModelImplementation, TQueryServiceImplementation>(ContainerBuilder builder)
+           where TViewModelImplementation : class
+           where TQueryServiceImplementation : class {
+            builder.RegisterType<TViewModelImplementation>()
+                   .SingleInstance()
+                   .WithParameter(
+                        (pi, ctx) => pi.ParameterType == typeof(TQueryServiceImplementation),
+                        (pi, ctx) => ctx.Resolve<TQueryServiceImplementation>());
         }
     }
 }

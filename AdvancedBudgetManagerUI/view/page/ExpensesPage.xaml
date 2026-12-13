@@ -11,18 +11,18 @@
       mc:Ignorable="d">
 
     <Page.Resources>
-        <utils:DateTimeFormatConverter x:Key="DateConverter" />
-        <utils:BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+        <utils:DateTimeFormatConverter x:Key="DateConverter"/>
+        <utils:BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
     </Page.Resources>
 
     <Grid Padding="20"
           RowSpacing="20">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <VisualStateManager.VisualStateGroups>
@@ -30,36 +30,36 @@
                 <!-- NARROW STATE -->
                 <VisualState x:Name="Narrow">
                     <VisualState.StateTriggers>
-                        <AdaptiveTrigger MinWindowWidth="0" />
+                        <AdaptiveTrigger MinWindowWidth="0"/>
                     </VisualState.StateTriggers>
 
                     <VisualState.Setters>
                         <!-- Stack DatePickers -->
                         <Setter Target="expensesMainContentGrid.ColumnDefinitions[0].Width"
-                                Value="*" />
+                                Value="*"/>
                         <Setter Target="expensesMainContentGrid.ColumnDefinitions[1].Width"
-                                Value="*" />
+                                Value="*"/>
 
                         <!-- Stack main content -->
                         <Setter Target="expensesMainContentGrid.ColumnDefinitions[0].Width"
-                                Value="*" />
+                                Value="*"/>
                         <Setter Target="expensesMainContentGrid.ColumnDefinitions[1].Width"
-                                Value="0" />
+                                Value="0"/>
                     </VisualState.Setters>
                 </VisualState>
 
                 <!-- WIDE STATE -->
                 <VisualState x:Name="Wide">
                     <VisualState.StateTriggers>
-                        <AdaptiveTrigger MinWindowWidth="900" />
+                        <AdaptiveTrigger MinWindowWidth="900"/>
                     </VisualState.StateTriggers>
 
                     <VisualState.Setters>
                         <!-- Side-by-side layout -->
                         <Setter Target="expensesMainContentGrid.ColumnDefinitions[0].Width"
-                                Value="2*" />
+                                Value="2*"/>
                         <Setter Target="expensesMainContentGrid.ColumnDefinitions[0].Width"
-                                Value="*" />
+                                Value="*"/>
                     </VisualState.Setters>
                 </VisualState>
             </VisualStateGroup>
@@ -69,7 +69,7 @@
         <TextBlock Text="Expenses"
                    FontFamily="SegoeUI"
                    FontSize="28"
-                   FontWeight="SemiBold" />
+                   FontWeight="SemiBold"/>
 
         <StackPanel Grid.Row="1"
                     Margin="0,100,100,0">
@@ -78,14 +78,14 @@
                 <!-- Checkbox -->
                 <CheckBox Content="Month interval"
                           x:Name="monthIntervalCheckBox"
-                          IsChecked="{x:Bind expensesViewModel.isMonthInterval, Mode=TwoWay}" />
+                          IsChecked="{x:Bind expensesViewModel.isMonthInterval, Mode=TwoWay}"/>
 
                 <!-- DatePickers container -->
                 <Grid x:Name="expensesDatePickerGrid"
                       ColumnSpacing="12">
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
                     <DatePicker x:Name="startDatePicker"
                                 Header="Starting month"
@@ -93,7 +93,7 @@
                                 MonthVisible="True"
                                 YearVisible="True"
                                 Date="{x:Bind expensesViewModel.StartDate, Mode=TwoWay}"
-                                Grid.Column="0" />
+                                Grid.Column="0"/>
                     <DatePicker x:Name="endDatePicker"
                                 Header="Ending month"
                                 DayVisible="False"
@@ -101,7 +101,7 @@
                                 YearVisible="True"
                                 Date="{x:Bind expensesViewModel.EndDate, Mode=TwoWay}"
                                 Visibility="{Binding IsChecked, ElementName=monthIntervalCheckBox, Converter={StaticResource BooleanToVisibilityConverter}}"
-                                Grid.Column="1" />
+                                Grid.Column="1"/>
                 </Grid>
             </StackPanel>
 
@@ -114,15 +114,15 @@
                     Background="Red"
                     Foreground="White"
                     HorizontalAlignment="Left"
-                    Margin="0,20,0,20" />
+                    Margin="0,20,0,20"/>
 
             <!-- 4. MAIN CONTENT -->
             <Grid Grid.Row="3"
                   x:Name="expensesMainContentGrid"
                   ColumnSpacing="20">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="2*" />
-                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
                 <!-- LEFT: GridView -->
@@ -131,7 +131,7 @@
                     <TextBlock Text="Expense list"
                                FontFamily="Segoe UI"
                                FontSize="18"
-                               FontWeight="SemiBold" />
+                               FontWeight="SemiBold"/>
                     <Grid>
                         <tableView:TableView x:Name="expensesTableView"
                                              ItemsSource="{x:Bind expensesViewModel.ExpenseList, Mode=TwoWay}"
@@ -145,13 +145,13 @@
                                              VerticalAlignment="Center">
                             <tableView:TableView.Columns>
                                 <tableView:TableViewTextColumn Header="Expense name"
-                                                               Binding="{Binding Name}" />
+                                                               Binding="{Binding Name}"/>
                                 <tableView:TableViewTextColumn Header="Expense category"
-                                                               Binding="{Binding Type}" />
+                                                               Binding="{Binding Type}"/>
                                 <tableView:TableViewTextColumn Header="Expense value"
-                                                               Binding="{Binding Value}" />
+                                                               Binding="{Binding Value}"/>
                                 <tableView:TableViewTextColumn Header="Creation date"
-                                                               Binding="{Binding Date, Converter={StaticResource DateConverter}}" />
+                                                               Binding="{Binding Date, Converter={StaticResource DateConverter}}"/>
                             </tableView:TableView.Columns>
                         </tableView:TableView>
                         <Border Background="#80000000"
@@ -164,13 +164,13 @@
                                        Foreground="White"
                                        FontSize="18"
                                        HorizontalAlignment="Center"
-                                       VerticalAlignment="Center" />
+                                       VerticalAlignment="Center"/>
                         </Border>
                     </Grid>
                     <TextBlock Text="{x:Bind expensesViewModel.TotalExpensesMessage, Mode=TwoWay}"
                                FontFamily="SegoeUI"
                                FontSize="14"
-                               FontWeight="SemiBold" />
+                               FontWeight="SemiBold"/>
                 </StackPanel>
 
                 <!-- RIGHT: PieChart -->
@@ -180,14 +180,14 @@
                     <TextBlock Text="Expense categories chart"
                                FontFamily="Segoe UI"
                                FontSize="18"
-                               FontWeight="SemiBold" />
+                               FontWeight="SemiBold"/>
                     <Grid>
                         <lvc:PieChart x:Name="expenseCategoriesPieChart"
                                       Series="{x:Bind expensesViewModel.ExpenseCategoriesPieSeries, Mode=TwoWay}"
                                       Width="700"
                                       Height="500"
                                       TooltipPosition="Hidden"
-                                      LegendPosition="Right" />
+                                      LegendPosition="Right"/>
                         <Border Background="#80000000"
                                 Visibility="{x:Bind expensesViewModel.IsEmptyGeneralExpenseData, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
                                 HorizontalAlignment="Left"
@@ -198,7 +198,7 @@
                                        Foreground="White"
                                        FontSize="18"
                                        HorizontalAlignment="Center"
-                                       VerticalAlignment="Center" />
+                                       VerticalAlignment="Center"/>
                         </Border>
                     </Grid>
                 </StackPanel>
@@ -214,18 +214,18 @@
                         Header="Select year"
                         DayVisible="False"
                         MonthVisible="False"
-                        YearVisible="True" />
+                        YearVisible="True"/>
             <Button Content="Display evolution"
                     x:Name="DisplayIncomeEvolutionButton"
                     Background="Red"
                     Foreground="White"
                     Margin="0,20,0,20"
-                    Command="{x:Bind expensesViewModel.DisplayMonthlyExpensesEvolutionCommand}" />
+                    Command="{x:Bind expensesViewModel.DisplayMonthlyExpensesEvolutionCommand}"/>
 
             <TextBlock Text="Monthly expenses evolution"
                        FontFamily="Segoe UI"
                        FontSize="18"
-                       FontWeight="SemiBold" />
+                       FontWeight="SemiBold"/>
             <StackPanel Orientation="Horizontal"
                         Spacing="20">
                 <Grid>
@@ -234,7 +234,7 @@
                                         HorizontalAlignment="Stretch"
                                         VerticalAlignment="Center"
                                         Width="1400"
-                                        Height="300" />
+                                        Height="300"/>
                     <Border Background="#80000000"
                             Visibility="{x:Bind expensesViewModel.IsEmptyMonthlyEvolutionData, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
                             HorizontalAlignment="Left"
@@ -245,7 +245,7 @@
                                    Foreground="White"
                                    FontSize="18"
                                    HorizontalAlignment="Center"
-                                   VerticalAlignment="Center" />
+                                   VerticalAlignment="Center"/>
                     </Border>
                 </Grid>
             </StackPanel>

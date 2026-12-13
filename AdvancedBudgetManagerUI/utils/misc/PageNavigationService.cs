@@ -1,7 +1,6 @@
 ﻿using AdvancedBudgetManager.utils.enums;
 using Autofac;
 using Microsoft.UI.Xaml.Controls;
-using System.Diagnostics;
 
 namespace AdvancedBudgetManager.utils.misc {
     public class PageNavigationService : IPageNavigationService {
@@ -21,12 +20,6 @@ namespace AdvancedBudgetManager.utils.misc {
             Page page = scope.ResolveKeyed<Page>(pageKey);
 
             frame.Content = page;
-
-            Debug.WriteLine($"Content: {frame.Content?.GetType().Name}");
-            Debug.WriteLine($"Visibility: {frame.Visibility}");
-            Debug.WriteLine($"IsLoaded: {frame.IsLoaded}");
-            Debug.WriteLine($"ActualWidth: {frame.ActualWidth}");
-            Debug.WriteLine($"ActualHeight: {frame.ActualHeight}");
         }
     }
 }

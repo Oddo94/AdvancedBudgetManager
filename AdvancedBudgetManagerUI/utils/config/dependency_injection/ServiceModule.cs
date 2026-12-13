@@ -33,11 +33,12 @@ namespace AdvancedBudgetManager.utils.config.dependency_injection {
                         (pi, ctx) => ctx.ResolveKeyed<IUserRepository>("UserRepo"))
                    .Keyed<ResetPasswordService>("ResetPasswordService");
 
-            RegisterQueryService<BudgetSummaryQueryService>(builder);
-            RegisterQueryService<IncomeQueryService>(builder);
-            RegisterQueryService<ExpenseQueryService>(builder);
-            RegisterQueryService<DebtQueryService>(builder);
-            RegisterQueryService<SavingQueryService>(builder);
+            RegisterQueryService<BudgetSummaryQueryService>(builder, true);
+            RegisterQueryService<IncomeQueryService>(builder, true);
+            RegisterQueryService<ExpenseQueryService>(builder, true);
+            RegisterQueryService<DebtQueryService>(builder, true);
+            RegisterQueryService<SavingQueryService>(builder, true);
+            RegisterQueryService<IncomeTypeQueryService>(builder, false);
 
             //NavigationServices
             builder.RegisterType<WindowNavigationService>()
@@ -63,17 +64,22 @@ namespace AdvancedBudgetManager.utils.config.dependency_injection {
                    .As<IErrorService>();
         }
 
-        private static void RegisterQueryService<TImplementation>(ContainerBuilder builder)
+        private static void RegisterQueryService<TImplementation>(ContainerBuilder builder, bool retrievesUserSpecificData)
             where TImplementation : class {
-            builder.RegisterType<TImplementation>()
-                   .WithParameter(
-                        (pi, ctx) => pi.ParameterType == typeof(IDatabaseConnection),
-                        (pi, ctx) => ctx.ResolveKeyed<IDatabaseConnection>("MySqlDbConnection"))
-                   .WithParameter(
-                        (pi, ctx) => pi.ParameterType == typeof(IUserSessionService),
-                        (pi, ctx) => ctx.ResolveKeyed<IUserSessionService>("UserSessionService"));
-
+            if (retrievesUserSpecificData) {
+                builder.RegisterType<TImplementation>()
+                       .WithParameter(
+                            (pi, ctx) => pi.ParameterType == typeof(IDatabaseConnection),
+                            (pi, ctx) => ctx.ResolveKeyed<IDatabaseConnection>("MySqlDbConnection"))
+                       .WithParameter(
+                            (pi, ctx) => pi.ParameterType == typeof(IUserSessionService),
+                            (pi, ctx) => ctx.ResolveKeyed<IUserSessionService>("UserSessionService"));
+            } else {
+                builder.RegisterType<TImplementation>()
+                      .WithParameter(
+                           (pi, ctx) => pi.ParameterType == typeof(IDatabaseConnection),
+                           (pi, ctx) => ctx.ResolveKeyed<IDatabaseConnection>("MySqlDbConnection"));
+            }
         }
-
     }
 }

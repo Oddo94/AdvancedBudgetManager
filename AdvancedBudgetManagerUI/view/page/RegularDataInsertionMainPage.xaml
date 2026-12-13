@@ -10,8 +10,8 @@
     <Grid>
         <Grid>
             <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <StackPanel Grid.Row="0"
                         HorizontalAlignment="Left"
@@ -21,7 +21,8 @@
                            FontWeight="SemiBold"
                            TextAlignment="Left"
                            HorizontalAlignment="Left"
-                           VerticalAlignment="Center" />
+                           VerticalAlignment="Center"
+                           Margin="20,20,20,20"/>
                 <ComboBox Header="Pick your budget item"
                           PlaceholderText="Budget item list"
                           SelectionChanged="BudgetItemComboBox_SelectionChanged"
@@ -39,7 +40,7 @@
                 </ComboBox>
             </StackPanel>
             <StackPanel Grid.Row="1">
-                <Frame x:Name="regularDataInsertionFrame" />
+                <Frame x:Name="regularDataInsertionFrame"/>
             </StackPanel>
         </Grid>
     </Grid>
