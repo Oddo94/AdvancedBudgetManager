@@ -1,4 +1,5 @@
-﻿using AdvancedBudgetManagerCore.utils.database;
+﻿using AdvancedBudgetManagerCore.model.dto;
+using AdvancedBudgetManagerCore.utils.database;
 using AdvancedBudgetManagerCore.utils.enums;
 using AdvancedBudgetManagerCore.utils.exception;
 using MySql.Data.MySqlClient;
@@ -17,14 +18,14 @@ namespace AdvancedBudgetManagerCore.service.query {
         /// <summary>
         /// The query used for retrieving the income types list.
         /// </summary>
-        private string getAllIncomeTypesQuery = @"SELECT typeName FROM income_types ORDER BY typeName";
+        private string getAllIncomeTypesQuery = @"SELECT typeID, typeName FROM income_types ORDER BY typeName";
 
         public IncomeTypeQueryService([NotNull] IDatabaseConnection dbConnection) {
             this.dbConnection = dbConnection;
         }
 
 
-        public List<string> GetAllIncomeTypes() {
+        public List<IncomeTypeDto> GetAllIncomeTypes() {
             using (MySqlConnection conn = (MySqlConnection)dbConnection.GetConnection()) {
                 try {
                     MySqlCommand getAllIncomeTypesCommand = new MySqlCommand(getAllIncomeTypesQuery, conn);
@@ -36,10 +37,17 @@ namespace AdvancedBudgetManagerCore.service.query {
 
                     dataAdapter.Fill(retrievedIncomeTypes);
 
-                    List<string> incomeTypes = new List<string>();
+                    List<IncomeTypeDto> incomeTypes = new List<IncomeTypeDto>();
                     foreach (DataRow incomeTypeRow in retrievedIncomeTypes.Rows) {
-                        string incomeType = incomeTypeRow.ItemArray[0]?.ToString() ?? String.Empty;
-                        incomeTypes.Add(incomeType);
+                        long id = -1;
+                        string name = String.Empty;
+
+                        long.TryParse(incomeTypeRow.ItemArray[0].ToString(), out id);
+                        name = incomeTypeRow.ItemArray[1]?.ToString() ?? String.Empty;
+
+                        IncomeTypeDto incomeTypeDto = new IncomeTypeDto(id, name);
+
+                        incomeTypes.Add(incomeTypeDto);
                     }
 
                     return incomeTypes;

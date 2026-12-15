@@ -26,7 +26,7 @@
                 <ComboBox Header="Pick your budget item"
                           PlaceholderText="Budget item list"
                           SelectionChanged="BudgetItemComboBox_SelectionChanged"
-                          Width="250"
+                          Width="290"
                           Margin="20, 100, 100, 0">
                     <x:String>Income</x:String>
                     <x:String>Expense</x:String>

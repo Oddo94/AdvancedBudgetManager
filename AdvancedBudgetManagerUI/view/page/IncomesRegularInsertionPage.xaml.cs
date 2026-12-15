@@ -1,5 +1,6 @@
 using AdvancedBudgetManager.view_model;
 using Microsoft.UI.Xaml.Controls;
+using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 
 // To learn more about WinUI, the WinUI project structure,
@@ -15,6 +16,11 @@ namespace AdvancedBudgetManager.view.page {
             this.incomesRegularInsertionViewModel = incomesRegularInsertionViewModel;
 
             InitializeComponent();
+        }
+
+
+        public void IncomeTypeComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e) {
+            Debug.WriteLine($"Selected income type {e.AddedItems[0].ToString()} having ID: {incomesRegularInsertionViewModel.IncomeTypeId}");
         }
     }
 }
