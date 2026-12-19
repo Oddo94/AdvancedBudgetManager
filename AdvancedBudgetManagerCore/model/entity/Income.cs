@@ -9,12 +9,12 @@ namespace AdvancedBudgetManagerCore.model.entity {
         /// <summary>
         /// The income id.
         /// </summary>
-        private long incomeId;
+        private int incomeId;
 
         /// <summary>
         /// The user id.
         /// </summary>
-        private long userId;
+        private int userId;
 
         /// <summary>
         /// The username.
@@ -24,7 +24,7 @@ namespace AdvancedBudgetManagerCore.model.entity {
         /// <summary>
         /// The income type.
         /// </summary>
-        private long incomeType;
+        private int type;
 
         /// <summary>
         /// The income value.
@@ -45,21 +45,21 @@ namespace AdvancedBudgetManagerCore.model.entity {
         /// <param name="incomeType">The income type.</param>
         /// <param name="value">The income value.</param>
         /// <param name="date">The income date.</param>
-        public Income(long incomeId, long userId, string name, long incomeType, int value, DateTime date) {
+        public Income(int incomeId, int userId, string name, int type, int value, DateTime date) {
             this.incomeId = incomeId;
             this.userId = userId;
             this.name = name;
-            this.incomeType = incomeType;
+            this.type = type;
             this.value = value;
             this.date = date;
         }
 
-        public long IncomeId {
+        public int IncomeId {
             get { return this.incomeId; }
             set { this.incomeId = value; }
         }
 
-        public long UserId {
+        public int UserId {
             get { return this.userId; }
             set { this.userId = value; }
         }
@@ -69,9 +69,9 @@ namespace AdvancedBudgetManagerCore.model.entity {
             set { this.name = value; }
         }
 
-        public long IncomeType {
-            get { return this.incomeType; }
-            set { this.incomeType = value; }
+        public int Type {
+            get { return this.type; }
+            set { this.type = value; }
         }
 
         public int Value {

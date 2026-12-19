@@ -67,7 +67,7 @@ namespace AdvancedBudgetManagerCore.service {
                 loginResponse = new GenericResponse(ResultCode.Ok, String.Empty);
 
                 //Sets the authenticated user info for later usage
-                long userId = user.UserId ?? -1;
+                int userId = user.UserId ?? -1;
                 string emailAddress = user.EmailAddress;
                 AuthenticatedUser authenticatedUser = new AuthenticatedUser(userId, emailAddress);
                 userSessionService.SetUser(authenticatedUser);

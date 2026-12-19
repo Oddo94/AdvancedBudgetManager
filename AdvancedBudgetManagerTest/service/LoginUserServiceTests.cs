@@ -12,8 +12,8 @@ using System.Security;
 namespace AdvancedBudgetManagerTest.service {
     [TestClass]
     public class LoginUserServiceTests {
-        private static long validUserId;
-        private static long invalidUserId;
+        private static int validUserId;
+        private static int invalidUserId;
         private static string validUserName = String.Empty;
         private static string invalidUserName = String.Empty;
         private static string validPasswordHash = String.Empty;

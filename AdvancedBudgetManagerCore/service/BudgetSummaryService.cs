@@ -1,8 +1,8 @@
 ﻿using AdvancedBudgetManagerCore.model.dto;
 using AdvancedBudgetManagerCore.model.entity;
-using AdvancedBudgetManagerCore.utils.enums;
 using AdvancedBudgetManagerCore.model.misc;
 using AdvancedBudgetManagerCore.repository;
+using AdvancedBudgetManagerCore.utils.enums;
 using AdvancedBudgetManagerCore.utils.exception;
 using System;
 using System.Collections.Generic;
@@ -73,7 +73,7 @@ namespace AdvancedBudgetManagerCore.service {
         /// <param name="endDate">The end date of the interval.</param>
         /// <returns>A <see cref="BudgetSummaryDto"/> object containing the budget summary information.</returns>
         public BudgetSummaryDto GetBudgetSummaryInfo(DateTime startDate, DateTime endDate) {
-            long userId = userSessionService.AuthenticatedUser.UserId;
+            int userId = userSessionService.AuthenticatedUser.UserId;
             BudgetItemStatistics incomeStatistics = GetIncomeStatistics(userId, startDate, endDate);
             BudgetItemStatistics expenseStatistics = GetExpenseStatistics(userId, startDate, endDate, incomeStatistics.TotalValue);
             BudgetItemStatistics debtStatistics = GetDebtStatistics(userId, startDate, endDate, incomeStatistics.TotalValue);
@@ -122,7 +122,7 @@ namespace AdvancedBudgetManagerCore.service {
         /// <param name="startDate">The start date of the interval.</param>
         /// <param name="endDate">The end date of the interval.</param>
         /// <returns>A <see cref="BudgetItemStatistics"/> object containing the income statistics.</returns>
-        public BudgetItemStatistics GetIncomeStatistics(long userId, DateTime startDate, DateTime endDate) {
+        public BudgetItemStatistics GetIncomeStatistics(int userId, DateTime startDate, DateTime endDate) {
             ValidateInputParams(userId, startDate, endDate);
 
             List<Income> incomesList = incomeRepository.GetByUserIdAndDateInterval(userId, startDate, endDate);

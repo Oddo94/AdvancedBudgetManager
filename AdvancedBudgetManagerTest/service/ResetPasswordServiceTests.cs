@@ -13,7 +13,7 @@ using System.Security;
 namespace AdvancedBudgetManagerTest.service {
     [TestClass]
     public class ResetPasswordServiceTests {
-        private static long validUserId = -1;
+        private static int validUserId = -1;
         private static string validUserName = String.Empty;
         private static string invalidUserName = String.Empty;
         private static string validPasswordHash = String.Empty;

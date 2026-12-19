@@ -49,7 +49,7 @@ namespace AdvancedBudgetManagerCore.service {
 
                 User user = new User(null, userInsertDto.UserName, salt, passwordHash, userInsertDto.EmailAddress);
 
-                userRepository.Insert(user);
+                userRepository.InsertAsync(user);
 
             } catch (SystemException ex) {
                 throw new SystemException(ex.Message, ex);

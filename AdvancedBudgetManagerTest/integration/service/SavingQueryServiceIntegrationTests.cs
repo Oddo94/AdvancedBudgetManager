@@ -12,7 +12,7 @@ using Testcontainers.MySql;
 namespace AdvancedBudgetManagerTest.integration.service {
     [TestClass]
     public class SavingQueryServiceIntegrationTests {
-        private static long validUserId = -1;
+        private static int validUserId = -1;
         private static String validEmailAddress = String.Empty;
         private static DateTime singleMonthValidStartDate = DateTime.Now;
         private static DateTime singleMonthValidEndDate = DateTime.Now;

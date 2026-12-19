@@ -7,7 +7,7 @@
         /// <summary>
         /// The user id.
         /// </summary>
-        private long userId;
+        private int userId;
 
         /// <summary>
         /// The email address.
@@ -19,12 +19,12 @@
         /// </summary>
         /// <param name="userId">The user id.</param>
         /// <param name="emailAddress">The email address.</param>
-        public AuthenticatedUser(long userId, string emailAddress) {
+        public AuthenticatedUser(int userId, string emailAddress) {
             this.userId = userId;
             this.emailAddress = emailAddress;
         }
 
-        public long UserId {
+        public int UserId {
             get { return this.userId; }
             set { this.userId = value; }
         }

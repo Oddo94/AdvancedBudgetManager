@@ -9,7 +9,7 @@ namespace AdvancedBudgetManagerCore.model.entity {
         /// <summary>
         /// The user id.
         /// </summary>
-        private long? userId;
+        private int? userId;
 
         /// <summary>
         /// The user name.
@@ -44,7 +44,7 @@ namespace AdvancedBudgetManagerCore.model.entity {
         /// <param name="salt">The salt.</param>
         /// <param name="passwordHash">The password hash.</param>
         /// <param name="emailAddress">The user's email address.</param>
-        public User(long? userId, String userName, byte[] salt, String passwordHash, String emailAddress) {
+        public User(int? userId, String userName, byte[] salt, String passwordHash, String emailAddress) {
             this.userId = userId;
             this.userName = userName;
             this.salt = salt;
@@ -52,7 +52,7 @@ namespace AdvancedBudgetManagerCore.model.entity {
             this.emailAddress = emailAddress;
         }
 
-        public long? UserId {
+        public int? UserId {
             get { return this.userId; }
             set { this.userId = value; }
         }

@@ -1,6 +1,9 @@
 ﻿using AdvancedBudgetManagerCore.model.dto;
+using AdvancedBudgetManagerCore.model.response;
+using AdvancedBudgetManagerCore.service.app;
 using AdvancedBudgetManagerCore.service.query;
 using CommunityToolkit.Mvvm.ComponentModel;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
@@ -8,17 +11,37 @@ namespace AdvancedBudgetManager.view_model {
     public partial class IncomesRegularInsertionViewModel : ObservableValidator {
 
         [ObservableProperty]
-        public long incomeTypeId;
-        private IncomeTypeQueryService incomeTypeQueryService;
-
+        public string name;
 
         [ObservableProperty]
+        public int value;
+
+        [ObservableProperty]
+        public int incomeTypeId;
+
+        [ObservableProperty]
+        public DateTime date;
+
         public List<IncomeTypeDto> incomeTypesList;
 
-        public IncomesRegularInsertionViewModel([NotNull] IncomeTypeQueryService incomeTypeQueryService) {
+        private IncomeTypeQueryService incomeTypeQueryService;
+
+        private IncomeService incomeService;
+
+        private GenericResponse incomeServiceResponse;
+
+        public IncomesRegularInsertionViewModel([NotNull] IncomeTypeQueryService incomeTypeQueryService, [NotNull] IncomeService incomeService) {
             this.incomeTypeQueryService = incomeTypeQueryService;
+            this.incomeService = incomeService;
 
             this.incomeTypesList = incomeTypeQueryService.GetAllIncomeTypes();
+        }
+
+        public void InsertIncome() {
+            IncomeTypeDto? incomeType = incomeTypesList.Find(x => x.Id == this.IncomeTypeId);
+            IncomeDto incomeDto = new IncomeDto(this.Name, incomeType, this.Value, this.Date);
+
+            incomeServiceResponse = incomeService.InsertUser(incomeDto);
         }
     }
 }

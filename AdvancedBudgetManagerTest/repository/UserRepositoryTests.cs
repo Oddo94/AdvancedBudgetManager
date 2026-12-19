@@ -7,8 +7,8 @@ using NSubstitute.ExceptionExtensions;
 namespace AdvancedBudgetManagerTest.repository {
     [TestClass]
     public class UserRepositoryTests {
-        private static long validUserId;
-        private static long invalidUserId;
+        private static int validUserId;
+        private static int invalidUserId;
         private static string validUserName = String.Empty;
         private static string invalidUserName = String.Empty;
         private static string salt = String.Empty;
@@ -162,9 +162,9 @@ namespace AdvancedBudgetManagerTest.repository {
         public void InsertUser_WhenSuccess_ReturnEntity() {
             IUserRepository userRepository = Substitute.For<IUserRepository>();
             User user = new User(validUserId, validUserName, saltArray, passwordHash, validEmailAddress);
-            userRepository.Insert(user).Returns(user);
+            userRepository.InsertAsync(user).Returns(user);
 
-            User retrievedUser = userRepository.Insert(user);
+            Task<int> retrievedUser = userRepository.InsertAsync(user);
 
             Assert.AreEqual(user.UserId, retrievedUser.UserId);
             Assert.AreEqual(user.UserName, retrievedUser.UserName);

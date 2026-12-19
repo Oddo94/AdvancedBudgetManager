@@ -6,6 +6,7 @@ using MySql.Data.MySqlClient;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Threading.Tasks;
 
 namespace AdvancedBudgetManagerCore.repository {
     /// <summary>
@@ -14,6 +15,8 @@ namespace AdvancedBudgetManagerCore.repository {
     public class IncomeRepository : IIncomeRepository {
         private IDatabaseConnection dbConnection;
         private string sqlStatementGetIncomesByUserIdAndDateInterval = "SELECT incomeID, user_ID, name, incomeType, value, date FROM incomes WHERE user_ID = @userId AND date BETWEEN @startDate AND @endDate";
+
+        private string insertIncomeQuery = "INSERT INTO incomes(user_ID, name, incomeType, value, date) VALUES(@userId, @name, @incomeType, @value, @date)";
 
         /// <summary>
         /// Initializes a new instance of the <see cref="IncomeRepository"/> based on the provided database connection.
@@ -49,7 +52,7 @@ namespace AdvancedBudgetManagerCore.repository {
         }
 
         /// <inheritdoc/>
-        public List<Income> GetByUserIdAndDateInterval(long userId, DateTime startDate, DateTime endDate) {
+        public List<Income> GetByUserIdAndDateInterval(int userId, DateTime startDate, DateTime endDate) {
             using (MySqlConnection conn = (MySqlConnection)dbConnection.GetConnection()) {
                 try {
                     MySqlCommand getIncomesByUserIdAndDateIntervalCommand = new MySqlCommand(sqlStatementGetIncomesByUserIdAndDateInterval, conn);
@@ -65,17 +68,17 @@ namespace AdvancedBudgetManagerCore.repository {
 
                     List<Income> incomesList = new List<Income>();
                     foreach (DataRow incomeRow in retrievedIncomes.Rows) {
-                        long incomeId = -1;
-                        long retrievedUserId = -1;
+                        int incomeId = -1;
+                        int retrievedUserId = -1;
                         string name = string.Empty;
-                        long incomeType = -1;
+                        int incomeType = -1;
                         int value = -1;
                         DateTime date = DateTime.MinValue;
 
-                        long.TryParse(incomeRow.ItemArray[0].ToString(), out incomeId);
-                        long.TryParse(incomeRow.ItemArray[1].ToString(), out retrievedUserId);
+                        int.TryParse(incomeRow.ItemArray[0].ToString(), out incomeId);
+                        int.TryParse(incomeRow.ItemArray[1].ToString(), out retrievedUserId);
                         name = incomeRow.ItemArray[2].ToString();
-                        long.TryParse(incomeRow.ItemArray[3].ToString(), out incomeType);
+                        int.TryParse(incomeRow.ItemArray[3].ToString(), out incomeType);
                         int.TryParse(incomeRow.ItemArray[4].ToString(), out value);
                         date = DateTime.Parse(incomeRow.ItemArray[5].ToString());
                         Income income = new Income(incomeId, userId, name, incomeType, value, date);
@@ -101,8 +104,36 @@ namespace AdvancedBudgetManagerCore.repository {
         }
 
         /// <inheritdoc/>
-        public Income Insert(Income entity) {
-            throw new NotImplementedException();
+        public async Task<int> InsertAsync(Income entity) {
+            using (MySqlConnection conn = (MySqlConnection)dbConnection.GetConnection()) {
+
+                try {
+                    MySqlCommand insertIncomeCommand = new MySqlCommand(insertIncomeQuery, conn);
+                    insertIncomeCommand.Parameters.Add("@userId", MySqlDbType.Int32).Value = entity.UserId;
+                    insertIncomeCommand.Parameters.Add("@name", MySqlDbType.VarChar).Value = entity.Name;
+                    insertIncomeCommand.Parameters.Add("@incomeType", MySqlDbType.Int32).Value = entity.Type;
+                    insertIncomeCommand.Parameters.Add("@value", MySqlDbType.Int32).Value = entity.Value;
+                    insertIncomeCommand.Parameters.Add("@date", MySqlDbType.Date).Value = entity.Date;
+
+                    conn.Open();
+
+                    await insertIncomeCommand.ExecuteNonQueryAsync();
+
+                    return Convert.ToInt32(insertIncomeCommand.LastInsertedId);
+
+                } catch (MySqlException ex) {
+                    int errorCode = ex.Number;
+                    String message;
+
+                    if (errorCode == 1042) {
+                        message = "Unable to connect to the database! Please check the connection and try again.";
+                    } else {
+                        message = "An error occurred while inserting data! Please try again.";
+                    }
+
+                    throw new AdvancedBudgetManagerException(ExceptionCategory.Persistence, message, ex);
+                }
+            }
         }
 
         /// <inheritdoc/>

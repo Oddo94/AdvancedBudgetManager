@@ -14,12 +14,12 @@ namespace AdvancedBudgetManagerCore.model.dto {
         /// <summary>
         /// The income type.
         /// </summary>
-        private string type;
+        private IncomeTypeDto type;
 
         /// <summary>
         /// The income value.
         /// </summary>
-        private long value;
+        private int value;
 
         /// <summary>
         /// The income date.
@@ -33,7 +33,7 @@ namespace AdvancedBudgetManagerCore.model.dto {
         /// <param name="type">The income type.</param>
         /// <param name="value">The income value.</param>
         /// <param name="date">The income date.</param>
-        public IncomeDto(string name, string type, long value, DateTime date) {
+        public IncomeDto(string name, IncomeTypeDto type, int value, DateTime date) {
             this.name = name;
             this.type = type;
             this.value = value;
@@ -45,12 +45,12 @@ namespace AdvancedBudgetManagerCore.model.dto {
             set { this.name = value; }
         }
 
-        public string Type {
+        public IncomeTypeDto Type {
             get { return this.type; }
             set { this.type = value; }
         }
 
-        public long Value {
+        public int Value {
             get { return this.value; }
             set { this.value = value; }
         }

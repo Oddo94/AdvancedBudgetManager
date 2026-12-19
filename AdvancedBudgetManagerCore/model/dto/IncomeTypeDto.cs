@@ -1,14 +1,14 @@
 ﻿namespace AdvancedBudgetManagerCore.model.dto {
     public class IncomeTypeDto {
-        private long id;
+        private int id;
         private string name;
 
-        public IncomeTypeDto(long id, string name) {
+        public IncomeTypeDto(int id, string name) {
             this.id = id;
             this.name = name;
         }
 
-        public long Id {
+        public int Id {
             get { return this.id; }
             set { this.id = value; }
         }

@@ -14,7 +14,7 @@ namespace AdvancedBudgetManagerCore.repository {
         /// <param name="startDate">The start date of the date interval.</param>
         /// <param name="endDate">The end date of the date interval.</param>
         /// <returns>A list of <see cref="Income"/> objects.</returns>
-        public List<Income> GetByUserIdAndDateInterval(long userId, DateTime startDate, DateTime endDate);
+        public List<Income> GetByUserIdAndDateInterval(int userId, DateTime startDate, DateTime endDate);
 
         /// <summary>
         /// Retrieves a list of incomes whose name is similar to the provided one, based on a user ID.

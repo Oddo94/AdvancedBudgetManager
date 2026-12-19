@@ -6,6 +6,7 @@ using MySql.Data.MySqlClient;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Threading.Tasks;
 
 namespace AdvancedBudgetManagerCore.repository {
     /// <summary>
@@ -69,7 +70,7 @@ namespace AdvancedBudgetManagerCore.repository {
         }
 
         /// <inheritdoc/>
-        public ExpenseType Insert(ExpenseType entity) {
+        public Task<int> InsertAsync(ExpenseType entity) {
             throw new NotImplementedException();
         }
 

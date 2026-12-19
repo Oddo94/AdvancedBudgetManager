@@ -6,6 +6,7 @@ using MySql.Data.MySqlClient;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Threading.Tasks;
 
 namespace AdvancedBudgetManagerCore.repository {
     /// <summary>
@@ -42,8 +43,8 @@ namespace AdvancedBudgetManagerCore.repository {
 
                     User user = new User();
                     if (userInfo.Rows.Count > 0) {
-                        long userId;
-                        bool parseResult = long.TryParse(userInfo.Rows[0].ItemArray[0].ToString(), out userId);
+                        int userId;
+                        bool parseResult = int.TryParse(userInfo.Rows[0].ItemArray[0].ToString(), out userId);
                         string userName = userInfo.Rows[0].ItemArray[1].ToString();
                         byte[] salt = (byte[])userInfo.Rows[0].ItemArray[2];
                         string storedHash = userInfo.Rows[0].ItemArray[3].ToString();
@@ -86,8 +87,8 @@ namespace AdvancedBudgetManagerCore.repository {
 
                     User user = new User();
                     if (userInfo.Rows.Count > 0) {
-                        long userId = -1;
-                        bool parseResult = long.TryParse(userInfo.Rows[0].ItemArray[0].ToString(), out userId);
+                        int userId = -1;
+                        bool parseResult = int.TryParse(userInfo.Rows[0].ItemArray[0].ToString(), out userId);
                         string name = userInfo.Rows[0].ItemArray[1].ToString();
                         byte[] salt = (byte[])userInfo.Rows[0].ItemArray[2];
                         string storedHash = userInfo.Rows[0].ItemArray[3].ToString();
@@ -131,8 +132,8 @@ namespace AdvancedBudgetManagerCore.repository {
                     User user = new User();
 
                     if (userInfo.Rows.Count > 0) {
-                        long userId = -1;
-                        bool parseResult = long.TryParse(userInfo.Rows[0].ItemArray[0].ToString(), out userId);
+                        int userId = -1;
+                        bool parseResult = int.TryParse(userInfo.Rows[0].ItemArray[0].ToString(), out userId);
                         string name = userInfo.Rows[0].ItemArray[1].ToString();
                         byte[] salt = (byte[])userInfo.Rows[0].ItemArray[2];
                         string storedHash = userInfo.Rows[0].ItemArray[3].ToString();
@@ -161,7 +162,7 @@ namespace AdvancedBudgetManagerCore.repository {
         }
 
         /// <inheritdoc/>
-        public User Insert(User user) {
+        public async Task<int> InsertAsync(User user) {
             long generatedUserId;
 
             try {
@@ -176,12 +177,13 @@ namespace AdvancedBudgetManagerCore.repository {
                     insertUserCommand.Connection = conn;
                     conn.Open();
 
-                    insertUserCommand.ExecuteNonQuery();
-                    generatedUserId = insertUserCommand.LastInsertedId;//Check if it returns the correct ID
+                    await insertUserCommand.ExecuteNonQueryAsync();
 
-                    User insertedUser = GetById(generatedUserId);
+                    return Convert.ToInt32(insertUserCommand.LastInsertedId);//Check if it returns the correct ID
 
-                    return insertedUser;
+                    //User insertedUser = GetById(generatedUserId);
+
+                    //return insertedUser;
                 }
             } catch (MySqlException ex) {
                 int errorCode = ex.ErrorCode;

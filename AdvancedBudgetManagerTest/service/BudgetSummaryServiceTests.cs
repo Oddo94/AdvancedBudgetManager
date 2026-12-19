@@ -9,8 +9,8 @@ using NSubstitute;
 namespace AdvancedBudgetManagerTest.service {
     [TestClass]
     public class BudgetSummaryServiceTests {
-        private static long validUserId = -1;
-        private static long invalidUserId = -1;
+        private static int validUserId = -1;
+        private static int invalidUserId = -1;
         private static string validUserName = String.Empty;
         private static byte[] saltArray = Array.Empty<byte>();
         private static string validPasswordHash = String.Empty;
