@@ -19,17 +19,16 @@ namespace AdvancedBudgetManagerCore.service.app {
             this.userSessionService = userSessionService;
         }
 
-        public GenericResponse InsertUser(IncomeDto incomeDto) {
+        public async Task<GenericResponse> InsertIncomeAsync(IncomeDto incomeDto) {
             if (incomeDto == null) {
                 throw new ArgumentException("The inserted user cannot be null!");
             }
 
-            Task<int> insertedIncomeId;
             try {
                 int userId = userSessionService.AuthenticatedUser.UserId;
 
-                Income income = new Income(-1, userId, incomeDto.Name, incomeDto.Type.Id, incomeDto.Value, incomeDto.Date);
-                insertedIncomeId = incomeRepository.InsertAsync(income);
+                Income income = new Income(userId, incomeDto.Name, incomeDto.Type.Id, incomeDto.Value, incomeDto.Date);
+                int insertedIncomeId = await incomeRepository.InsertAsync(income);
 
                 incomeServiceResponse = new GenericResponse(ResultCode.Ok, $"The income \"{incomeDto.Name}\" was successfully inserted.");
             } catch (SystemException ex) {

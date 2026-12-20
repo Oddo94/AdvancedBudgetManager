@@ -8,6 +8,10 @@
             this.name = name;
         }
 
+        public IncomeTypeDto(string name) {
+            this.name = name;
+        }
+
         public int Id {
             get { return this.id; }
             set { this.id = value; }

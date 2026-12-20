@@ -42,11 +42,27 @@ namespace AdvancedBudgetManagerCore.model.entity {
         /// <param name="incomeId">The income id.</param>
         /// <param name="userId">The user id.</param>
         /// <param name="name">The income name.</param>
-        /// <param name="incomeType">The income type.</param>
+        /// <param name="type">The income type.</param>
         /// <param name="value">The income value.</param>
         /// <param name="date">The income date.</param>
         public Income(int incomeId, int userId, string name, int type, int value, DateTime date) {
             this.incomeId = incomeId;
+            this.userId = userId;
+            this.name = name;
+            this.type = type;
+            this.value = value;
+            this.date = date;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Income"/> entity based on the provided parameters.
+        /// </summary>
+        /// <param name="userId">The user id.</param>
+        /// <param name="name">The income name.</param>
+        /// <param name="type">The income type.</param>
+        /// <param name="value">The income value.</param>
+        /// <param name="date">The income date.</param>
+        public Income(int userId, string name, int type, int value, DateTime date) {
             this.userId = userId;
             this.name = name;
             this.type = type;

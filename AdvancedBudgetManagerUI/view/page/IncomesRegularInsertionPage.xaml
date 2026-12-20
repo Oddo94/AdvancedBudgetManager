@@ -54,15 +54,17 @@
                     </Grid.ColumnDefinitions>
 
                     <Button Content="Insert income"
+                            Command="{x:Bind incomesRegularInsertionViewModel.InsertIncomeCommand}"
                             Grid.Column="0"
                             Background="DodgerBlue"
                             Foreground="White"
                             HorizontalAlignment="Left" />
-                    <Button Content="Reset data"
+                    <Button Content="Reset data"                         
                             Grid.Column="0"
                             Background="Red"
                             Foreground="White"
-                            HorizontalAlignment="Center" />
+                            HorizontalAlignment="Center"
+                           />
                 </Grid>
             </StackPanel>
         </Grid>

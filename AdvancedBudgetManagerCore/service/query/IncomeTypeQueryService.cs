@@ -39,10 +39,10 @@ namespace AdvancedBudgetManagerCore.service.query {
 
                     List<IncomeTypeDto> incomeTypes = new List<IncomeTypeDto>();
                     foreach (DataRow incomeTypeRow in retrievedIncomeTypes.Rows) {
-                        long id = -1;
+                        int id = -1;
                         string name = String.Empty;
 
-                        long.TryParse(incomeTypeRow.ItemArray[0].ToString(), out id);
+                        int.TryParse(incomeTypeRow.ItemArray[0].ToString(), out id);
                         name = incomeTypeRow.ItemArray[1]?.ToString() ?? String.Empty;
 
                         IncomeTypeDto incomeTypeDto = new IncomeTypeDto(id, name);

@@ -3,9 +3,11 @@ using AdvancedBudgetManagerCore.model.response;
 using AdvancedBudgetManagerCore.service.app;
 using AdvancedBudgetManagerCore.service.query;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+using System.Threading.Tasks;
 
 namespace AdvancedBudgetManager.view_model {
     public partial class IncomesRegularInsertionViewModel : ObservableValidator {
@@ -37,11 +39,12 @@ namespace AdvancedBudgetManager.view_model {
             this.incomeTypesList = incomeTypeQueryService.GetAllIncomeTypes();
         }
 
-        public void InsertIncome() {
+        [RelayCommand]
+        public async Task InsertIncome() {
             IncomeTypeDto? incomeType = incomeTypesList.Find(x => x.Id == this.IncomeTypeId);
             IncomeDto incomeDto = new IncomeDto(this.Name, incomeType, this.Value, this.Date);
 
-            incomeServiceResponse = incomeService.InsertUser(incomeDto);
+            incomeServiceResponse = await incomeService.InsertIncomeAsync(incomeDto);
         }
     }
 }

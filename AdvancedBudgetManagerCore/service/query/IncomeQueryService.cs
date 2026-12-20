@@ -113,13 +113,13 @@ namespace AdvancedBudgetManagerCore.service.query {
                     List<IncomeDto> incomesList = new List<IncomeDto>();
                     foreach (DataRow incomeRow in retrievedIncomes.Rows) {
                         string name = string.Empty;
-                        string incomeType = string.Empty;
+                        IncomeTypeDto incomeType;
                         int value = -1;
                         DateTime incomeDate = DateTime.Now;
                         //DateOnly date = DateOnly.MinValue;
 
                         name = incomeRow.ItemArray[0].ToString();
-                        incomeType = incomeRow.ItemArray[1].ToString();
+                        incomeType = new IncomeTypeDto(incomeRow.ItemArray[1].ToString());
                         int.TryParse(incomeRow.ItemArray[2].ToString(), out value);
                         DateTime.TryParse(incomeRow.ItemArray[3].ToString(), out incomeDate);
 
