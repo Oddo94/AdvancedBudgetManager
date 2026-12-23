@@ -28,5 +28,11 @@ namespace AdvancedBudgetManager.utils {
 
             return defaultLabels;
         }
+
+        //public void ResetInputFields(List<Control> inputFields) {
+        //    if (inputFields == null || inputFields.Count == 0) {
+        //        return;
+        //    }
+        //}
     }
 }

@@ -1,9 +1,11 @@
-﻿using AdvancedBudgetManagerCore.model.dto;
+﻿using AdvancedBudgetManager.utils.misc;
+using AdvancedBudgetManagerCore.model.dto;
 using AdvancedBudgetManagerCore.model.response;
 using AdvancedBudgetManagerCore.service.app;
 using AdvancedBudgetManagerCore.service.query;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -16,13 +18,13 @@ namespace AdvancedBudgetManager.view_model {
         public string name;
 
         [ObservableProperty]
-        public int value;
+        public string value;
 
         [ObservableProperty]
         public int incomeTypeId;
 
         [ObservableProperty]
-        public DateTime date;
+        public DateTimeOffset date;
 
         public List<IncomeTypeDto> incomeTypesList;
 
@@ -36,15 +38,29 @@ namespace AdvancedBudgetManager.view_model {
             this.incomeTypeQueryService = incomeTypeQueryService;
             this.incomeService = incomeService;
 
+            this.Date = DateTime.Now;
             this.incomeTypesList = incomeTypeQueryService.GetAllIncomeTypes();
         }
 
         [RelayCommand]
         public async Task InsertIncome() {
+            bool isConfirmed = await WeakReferenceMessenger.Default.Send(new UserConfirmationMessage("Data insertion", $"Are you sure that you want to save the income \"{this.Name}\"?"));
+
+            if (!isConfirmed) {
+                return;
+            }
+
+
             IncomeTypeDto? incomeType = incomeTypesList.Find(x => x.Id == this.IncomeTypeId);
-            IncomeDto incomeDto = new IncomeDto(this.Name, incomeType, this.Value, this.Date);
+            IncomeDto incomeDto = new IncomeDto(this.Name, incomeType, Convert.ToInt32(this.Value), this.Date.Date);
 
             incomeServiceResponse = await incomeService.InsertIncomeAsync(incomeDto);
+
+            await WeakReferenceMessenger.Default.Send(new UserInfoMessage("Data insertion", incomeServiceResponse.ResponseMessage));
+        }
+
+        public void ResetInputFields() {
+            //List<Control> inputFields = new List<Control>() { };
         }
     }
 }

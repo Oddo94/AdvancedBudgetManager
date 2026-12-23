@@ -5,7 +5,9 @@
       xmlns:local="using:AdvancedBudgetManager.view.page"
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-      mc:Ignorable="d">
+      mc:Ignorable="d"
+      Loaded="IncomesRegularInsertionPage_Loaded"
+      Unloaded="IncomesRegularInsertionPage_Unloaded">
 
     <Grid>
         <Grid>
@@ -19,12 +21,15 @@
                 <CalendarDatePicker Header="Date"
                                     PlaceholderText="Select a date"
                                     x:Name="IncomeDatePicker"
-                                    FontSize="14"
+                                    Date="{x:Bind incomesRegularInsertionViewModel.Date, Mode=TwoWay}"
                                     DateFormat="{}{day.integer}/{month.integer}/{year.full}"
+                                    FontSize="14"                                   
                                     Width="290" />
                 <TextBox Header="Name"
                          PlaceholderText="Income 1"
                          x:Name="IncomeNameTextBox"
+                         Text="{x:Bind incomesRegularInsertionViewModel.Name, Mode=TwoWay}"
+                         MaxLength="50"
                          TextAlignment="Left"
                          HorizontalAlignment="Left"
                          VerticalAlignment="Center"
@@ -33,6 +38,9 @@
                 <TextBox Header="Value"
                          PlaceholderText="100"
                          x:Name="IncomeValueTextBox"
+                         Text="{x:Bind incomesRegularInsertionViewModel.Value, Mode=TwoWay}"
+                         BeforeTextChanging="IncomeValueTextBox_BeforeTextChanging"
+                         MaxLength="9"
                          HorizontalAlignment="Left"
                          VerticalAlignment="Center"
                          FontSize="14"

@@ -1,6 +1,7 @@
 ﻿using AdvancedBudgetManager.utils.misc;
 using AdvancedBudgetManagerCore.repository;
 using AdvancedBudgetManagerCore.service;
+using AdvancedBudgetManagerCore.service.app;
 using AdvancedBudgetManagerCore.service.query;
 using AdvancedBudgetManagerCore.utils.database;
 using Autofac;
@@ -39,6 +40,17 @@ namespace AdvancedBudgetManager.utils.config.dependency_injection {
             RegisterQueryService<DebtQueryService>(builder, true);
             RegisterQueryService<SavingQueryService>(builder, true);
             RegisterQueryService<IncomeTypeQueryService>(builder, false);
+
+            //builder.RegisterType<IncomeService>()
+            //    .WithParameter(
+            //        (pi, ctx) => pi.ParameterType == typeof(IIncomeRepository),
+            //        (pi, ctx) => ctx.ResolveKeyed<IIncomeRepository>("IncomeRepo"))
+            //     .WithParameter(
+            //        (pi, ctx) => pi.ParameterType == typeof(IUserSessionService),
+            //        (pi, ctx) => ctx.ResolveKeyed<IUserSessionService>("UserSessionService"));
+
+            RegisterAppService<IncomeService, IIncomeRepository>(builder, "IncomeRepo");
+
 
             //NavigationServices
             builder.RegisterType<WindowNavigationService>()
@@ -80,6 +92,18 @@ namespace AdvancedBudgetManager.utils.config.dependency_injection {
                            (pi, ctx) => pi.ParameterType == typeof(IDatabaseConnection),
                            (pi, ctx) => ctx.ResolveKeyed<IDatabaseConnection>("MySqlDbConnection"));
             }
+        }
+
+        private static void RegisterAppService<TAppServiceImplementation, TRepositoryType>(ContainerBuilder builder, string key)
+            where TAppServiceImplementation : class
+            where TRepositoryType : class {
+            builder.RegisterType<TAppServiceImplementation>()
+                .WithParameter(
+                    (pi, ctx) => pi.ParameterType == typeof(TRepositoryType),
+                    (pi, ctx) => ctx.ResolveKeyed<TRepositoryType>(key))
+                 .WithParameter(
+                    (pi, ctx) => pi.ParameterType == typeof(IUserSessionService),
+                    (pi, ctx) => ctx.ResolveKeyed<IUserSessionService>("UserSessionService"));
         }
     }
 }

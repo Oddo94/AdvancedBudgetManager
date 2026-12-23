@@ -2,6 +2,7 @@
 using AdvancedBudgetManager.view_model;
 using AdvancedBudgetManagerCore.model.message;
 using AdvancedBudgetManagerCore.service;
+using AdvancedBudgetManagerCore.service.app;
 using AdvancedBudgetManagerCore.service.query;
 using AdvancedBudgetManagerCore.view_model;
 using Autofac;
@@ -63,7 +64,7 @@ namespace AdvancedBudgetManager.utils.config.dependency_injection {
             RegisterViewModel<ExpensesViewModel, ExpenseQueryService>(builder);
             RegisterViewModel<DebtsViewModel, DebtQueryService>(builder);
             RegisterViewModel<SavingsViewModel, SavingQueryService>(builder);
-            RegisterDataInsertionViewModel<IncomesRegularInsertionViewModel, IncomeTypeQueryService>(builder);
+            RegisterDataInsertionViewModel<IncomesRegularInsertionViewModel, IncomeTypeQueryService, IncomeService>(builder);
         }
 
         private static void RegisterViewModel<TViewModelImplementation, TQueryServiceImplementation>(ContainerBuilder builder)
@@ -85,14 +86,18 @@ namespace AdvancedBudgetManager.utils.config.dependency_injection {
                         (pi, ctx) => ctx.Resolve<UIComponentInitUtils>());
         }
 
-        private static void RegisterDataInsertionViewModel<TViewModelImplementation, TQueryServiceImplementation>(ContainerBuilder builder)
+        private static void RegisterDataInsertionViewModel<TViewModelImplementation, TQueryServiceImplementation, TAppServiceImplementation>(ContainerBuilder builder)
            where TViewModelImplementation : class
-           where TQueryServiceImplementation : class {
+           where TQueryServiceImplementation : class
+           where TAppServiceImplementation : class {
             builder.RegisterType<TViewModelImplementation>()
                    .SingleInstance()
                    .WithParameter(
                         (pi, ctx) => pi.ParameterType == typeof(TQueryServiceImplementation),
-                        (pi, ctx) => ctx.Resolve<TQueryServiceImplementation>());
+                        (pi, ctx) => ctx.Resolve<TQueryServiceImplementation>())
+                   .WithParameter(
+                        (pi, ctx) => pi.ParameterType == typeof(TAppServiceImplementation),
+                        (pi, ctx) => ctx.Resolve<TAppServiceImplementation>());
         }
     }
 }
