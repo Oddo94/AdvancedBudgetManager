@@ -49,11 +49,9 @@
                           FontSize="14"
                           PlaceholderText="Select income type"
                           Width="290"
-                          ItemsSource="{x:Bind incomesRegularInsertionViewModel.incomeTypesList, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                          DisplayMemberPath="Name"
-                          SelectedValuePath="Id"
-                          SelectedValue="{x:Bind incomesRegularInsertionViewModel.IncomeTypeId, Mode=TwoWay}"
-                          SelectionChanged="IncomeTypeComboBox_SelectionChanged"/>
+                          ItemsSource="{x:Bind incomesRegularInsertionViewModel.incomeTypesList, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"         
+                          SelectedItem="{x:Bind incomesRegularInsertionViewModel.IncomeType, Mode=TwoWay}"
+                          DisplayMemberPath="Name"/>
 
                 <Grid>
                     <Grid.ColumnDefinitions>
@@ -67,7 +65,8 @@
                             Background="DodgerBlue"
                             Foreground="White"
                             HorizontalAlignment="Left" />
-                    <Button Content="Reset data"                         
+                    <Button Content="Reset data"
+                            Command="{x:Bind incomesRegularInsertionViewModel.ResetFormCommand}"
                             Grid.Column="0"
                             Background="Red"
                             Foreground="White"

@@ -4,7 +4,6 @@ using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using System;
-using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Threading.Tasks;
@@ -25,9 +24,9 @@ namespace AdvancedBudgetManager.view.page {
         }
 
 
-        public void IncomeTypeComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e) {
-            Debug.WriteLine($"Selected income type {e.AddedItems[0].ToString()} having ID: {incomesRegularInsertionViewModel.IncomeTypeId}");
-        }
+        //public void IncomeTypeComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e) {
+        //    Debug.WriteLine($"Selected income type {e.AddedItems[0].ToString()} having ID: {incomesRegularInsertionViewModel.IncomeTypeId}");
+        //}
 
         private void IncomesRegularInsertionPage_Loaded(object sender, RoutedEventArgs e) {
             WeakReferenceMessenger.Default.Register<UserConfirmationMessage>(this, (r, msg) => {

@@ -31,7 +31,7 @@ namespace AdvancedBudgetManager.view_model {
         [NotifyDataErrorInfo]
         [NotifyCanExecuteChangedFor(nameof(InsertIncomeCommand))]
         [Required(ErrorMessage = "The income type is required.")]
-        public int? incomeTypeId;
+        public IncomeTypeDto? incomeType;
 
         [ObservableProperty]
         public DateTimeOffset date;
@@ -50,7 +50,7 @@ namespace AdvancedBudgetManager.view_model {
 
             this.Date = DateTime.Now;
             this.incomeTypesList = incomeTypeQueryService.GetAllIncomeTypes();
-            this.IncomeTypeId = null;
+            this.IncomeType = null;
 
             ValidateAllProperties();
         }
@@ -69,31 +69,28 @@ namespace AdvancedBudgetManager.view_model {
             }
 
 
-            IncomeTypeDto? incomeType = incomeTypesList.Find(x => x.Id == this.IncomeTypeId);
-            IncomeDto incomeDto = new IncomeDto(this.Name, incomeType, Convert.ToInt32(this.Value), this.Date.Date);
+            //IncomeTypeDto? incomeType = incomeTypesList.Find(x => x.Id == this.IncomeTypeId);
+            IncomeDto incomeDto = new IncomeDto(this.Name, IncomeType, Convert.ToInt32(this.Value), this.Date.Date);
 
             incomeServiceResponse = await incomeService.InsertIncomeAsync(incomeDto);
 
             await WeakReferenceMessenger.Default.Send(new UserInfoMessage("Data insertion", incomeServiceResponse.ResponseMessage));
 
-            //if (incomeServiceResponse.ResultCode == AdvancedBudgetManagerCore.utils.enums.ResultCode.Ok) {
-            //    ResetForm();
-            //}
+            if (incomeServiceResponse.ResultCode == AdvancedBudgetManagerCore.utils.enums.ResultCode.Ok) {
+                ResetForm();
+            }
         }
 
-        private bool CanSave() {
-            return !HasErrors;
-        }
-
+        [RelayCommand]
         public void ResetForm() {
             this.Date = DateTime.Now;
             this.Name = String.Empty;
             this.Value = String.Empty;
-            this.IncomeTypeId = null;
+            this.IncomeType = null;
         }
 
-        public void SetIncomeTypeId(object? value) {
-            IncomeTypeId = value as int?;
+        private bool CanSave() {
+            return !HasErrors;
         }
     }
 }
