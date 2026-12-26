@@ -8,6 +8,7 @@ using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 
@@ -15,13 +16,22 @@ namespace AdvancedBudgetManager.view_model {
     public partial class IncomesRegularInsertionViewModel : ObservableValidator {
 
         [ObservableProperty]
+        [NotifyDataErrorInfo]
+        [NotifyCanExecuteChangedFor(nameof(InsertIncomeCommand))]
+        [Required(ErrorMessage = "The income name is required.")]
         public string name;
 
         [ObservableProperty]
+        [NotifyDataErrorInfo]
+        [NotifyCanExecuteChangedFor(nameof(InsertIncomeCommand))]
+        [Required(ErrorMessage = "The income value is required.")]
         public string value;
 
         [ObservableProperty]
-        public int incomeTypeId;
+        [NotifyDataErrorInfo]
+        [NotifyCanExecuteChangedFor(nameof(InsertIncomeCommand))]
+        [Required(ErrorMessage = "The income type is required.")]
+        public int? incomeTypeId;
 
         [ObservableProperty]
         public DateTimeOffset date;
@@ -40,10 +50,18 @@ namespace AdvancedBudgetManager.view_model {
 
             this.Date = DateTime.Now;
             this.incomeTypesList = incomeTypeQueryService.GetAllIncomeTypes();
+            this.IncomeTypeId = null;
+
+            ValidateAllProperties();
         }
 
-        [RelayCommand]
+        [RelayCommand(CanExecute = nameof(CanSave))]
         public async Task InsertIncome() {
+            ValidateAllProperties();
+            if (HasErrors) {
+                return;
+            }
+
             bool isConfirmed = await WeakReferenceMessenger.Default.Send(new UserConfirmationMessage("Data insertion", $"Are you sure that you want to save the income \"{this.Name}\"?"));
 
             if (!isConfirmed) {
@@ -57,10 +75,25 @@ namespace AdvancedBudgetManager.view_model {
             incomeServiceResponse = await incomeService.InsertIncomeAsync(incomeDto);
 
             await WeakReferenceMessenger.Default.Send(new UserInfoMessage("Data insertion", incomeServiceResponse.ResponseMessage));
+
+            //if (incomeServiceResponse.ResultCode == AdvancedBudgetManagerCore.utils.enums.ResultCode.Ok) {
+            //    ResetForm();
+            //}
         }
 
-        public void ResetInputFields() {
-            //List<Control> inputFields = new List<Control>() { };
+        private bool CanSave() {
+            return !HasErrors;
+        }
+
+        public void ResetForm() {
+            this.Date = DateTime.Now;
+            this.Name = String.Empty;
+            this.Value = String.Empty;
+            this.IncomeTypeId = null;
+        }
+
+        public void SetIncomeTypeId(object? value) {
+            IncomeTypeId = value as int?;
         }
     }
 }
